@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DSMM Lab · AKTU Interactive Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN SYSTEM  ·  editorial / study-hall aesthetic
+   ============================================================ */
+:root{
+  --ink:#1a1410;
+  --paper:#f6efe3;
+  --paper-2:#efe6d4;
+  --cream:#fbf6ec;
+  --burgundy:#7a1f2b;
+  --burgundy-dark:#5a1520;
+  --gold:#c9a34a;
+  --gold-soft:#e8d9b5;
+  --sage:#6b7a5a;
+  --rust:#b85440;
+  --muted:#6b5e4f;
+  --rule:#d9cdb8;
+  --danger:#b03a2e;
+  --success:#4e7a4a;
+  --shadow: 0 1px 0 rgba(26,20,16,.06), 0 6px 18px -8px rgba(26,20,16,.18);
+  --shadow-lg: 0 4px 40px -10px rgba(122,31,43,.25), 0 2px 0 rgba(26,20,16,.08);
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --display: 'Instrument Serif', 'Fraunces', serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(201,163,74,.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(122,31,43,.06) 0%, transparent 40%);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* subtle paper grain */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none; z-index:1;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26,20,16,.015) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(26,20,16,.012) 0 1px, transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+
+/* ============================================================
+   HEADER · MASTHEAD
+   ============================================================ */
+.masthead{
+  position:sticky; top:0; z-index:50;
+  background:var(--cream);
+  border-bottom:1px solid var(--rule);
+  backdrop-filter: blur(10px);
+}
+.masthead-inner{
+  max-width:1200px; margin:0 auto;
+  padding:14px 28px;
+  display:flex; align-items:center; gap:24px;
+  flex-wrap:wrap;
+}
+.brand{
+  font-family:var(--display);
+  font-size:1.85rem;
+  font-weight:400;
+  letter-spacing:-.5px;
+  line-height:1;
+  color:var(--ink);
+  display:flex; align-items:baseline; gap:10px;
+}
+.brand .dot{
+  width:10px; height:10px; border-radius:50%;
+  background:var(--burgundy);
+  display:inline-block;
+  box-shadow:0 0 0 4px var(--gold-soft);
+  margin-right:2px; transform:translateY(-3px);
+}
+.brand em{
+  font-family:var(--display); font-style:italic;
+  color:var(--burgundy);
+}
+.tagline{
+  font-family:var(--serif);
+  font-size:.78rem;
+  color:var(--muted);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  border-left:1px solid var(--rule);
+  padding-left:14px;
+  margin-left:4px;
+}
+.nav{
+  display:flex; gap:2px;
+  margin-left:auto;
+  background:var(--paper-2);
+  padding:4px;
+  border-radius:999px;
+  border:1px solid var(--rule);
+}
+.nav button{
+  background:transparent; border:0;
+  font-family:var(--sans);
+  font-size:.82rem;
+  font-weight:600;
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .2s ease;
+  letter-spacing:.02em;
+}
+.nav button:hover{ color:var(--ink); }
+.nav button.active{
+  background:var(--ink); color:var(--cream);
+  box-shadow:var(--shadow);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:32px 28px 80px;
+  position:relative; z-index:2;
+}
+.view{ display:none; animation:fadeUp .45s ease both; }
+.view.active{ display:block; }
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(12px);}
+  to{ opacity:1; transform:translateY(0);}
+}
+
+h1.title{
+  font-family:var(--display);
+  font-size:clamp(2.4rem, 5vw, 3.8rem);
+  line-height:1;
+  margin:0 0 .2em;
+  font-weight:400;
+  letter-spacing:-.02em;
+}
+h1.title em{ color:var(--burgundy); font-style:italic; }
+.subtitle{
+  font-family:var(--serif);
+  font-size:1.05rem;
+  color:var(--muted);
+  margin:0 0 32px;
+  max-width:62ch;
+  line-height:1.5;
+  font-style:italic;
+}
+
+h2.section-title{
+  font-family:var(--display);
+  font-size:2rem;
+  font-weight:400;
+  margin:8px 0 16px;
+  letter-spacing:-.01em;
+}
+h2.section-title em{ color:var(--burgundy); font-style:italic; }
+
+.rule{
+  border:0; border-top:1px solid var(--rule);
+  margin:32px 0;
+}
+.rule-thick{
+  border:0; border-top:3px double var(--ink);
+  margin:40px 0 28px;
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.hero{
+  background: linear-gradient(135deg, var(--ink) 0%, #2a1f1a 100%);
+  color:var(--cream);
+  border-radius:18px;
+  padding:44px 40px;
+  margin-bottom:32px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.hero::before{
+  content:"";
+  position:absolute; right:-40px; top:-40px;
+  width:280px; height:280px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  opacity:.18;
+  border-radius:50%;
+}
+.hero::after{
+  content:"DSMM";
+  position:absolute; bottom:-40px; right:28px;
+  font-family:var(--display);
+  font-size:11rem; line-height:1;
+  color:var(--cream);
+  opacity:.04;
+  font-style:italic;
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--serif); font-size:.78rem;
+  letter-spacing:.25em; text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+.hero-badge::before{
+  content:""; width:24px; height:1px; background:var(--gold);
+}
+.hero h1{
+  font-family:var(--display);
+  font-size:clamp(2.6rem, 6vw, 4.5rem);
+  line-height:1;
+  margin:0 0 16px;
+  font-weight:400;
+  letter-spacing:-.02em;
+  max-width:22ch;
+}
+.hero h1 em{ color:var(--gold); font-style:italic; }
+.hero p{
+  font-family:var(--serif);
+  font-size:1.15rem;
+  font-style:italic;
+  max-width:52ch;
+  opacity:.85;
+  margin:0 0 24px;
+}
+.hero-cta{
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--gold);
+  color:var(--ink);
+  padding:14px 24px;
+  border:0; border-radius:999px;
+  font-family:var(--sans);
+  font-weight:700; font-size:.95rem;
+  cursor:pointer;
+  box-shadow:0 10px 24px -10px rgba(201,163,74,.6);
+  transition:transform .2s;
+}
+.hero-cta:hover{ transform:translateY(-2px); }
+.hero-cta::after{ content:"→"; font-size:1.1rem; }
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  gap:16px;
+  margin-bottom:40px;
+}
+.stat-card{
+  background:var(--cream);
+  border:1px solid var(--rule);
+  padding:22px 24px;
+  border-radius:14px;
+  position:relative;
+  overflow:hidden;
+  transition: transform .25s;
+}
+.stat-card:hover{ transform:translateY(-3px); }
+.stat-card .label{
+  font-family:var(--serif); font-size:.78rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--muted);
+  margin:0 0 8px;
+}
+.stat-card .value{
+  font-family:var(--display);
+  font-size:2.8rem;
+  line-height:1;
+  font-weight:400;
+  color:var(--ink);
+  letter-spacing:-.02em;
+}
+.stat-card .value em{ color:var(--burgundy); font-style:italic; }
+.stat-card .sub{
+  margin-top:6px;
+  font-size:.8rem; color:var(--muted);
+  font-family:var(--sans);
+}
+.progress-bar{
+  height:6px; background:var(--paper-2);
+  border-radius:999px; overflow:hidden; margin-top:12px;
+}
+.progress-bar > span{
+  display:block; height:100%;
+  background: linear-gradient(90deg, var(--burgundy), var(--gold));
+  border-radius:999px;
+  transition: width .6s cubic-bezier(.34,1.56,.64,1);
+}
+
+.quicklinks{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:18px;
+  margin-top:28px;
+}
+.quicklink{
+  background:var(--cream);
+  border:1px solid var(--rule);
+  border-radius:14px;
+  padding:24px;
+  text-align:left;
+  cursor:pointer;
+  font-family:var(--sans);
+  color:var(--ink);
+  transition:all .25s;
+  position:relative;
+  overflow:hidden;
+}
+.quicklink::after{
+  content:"→";
+  position:absolute; top:22px; right:22px;
+  font-size:1.2rem; color:var(--muted);
+  transition:all .25s;
+}
+.quicklink:hover{
+  border-color:var(--ink);
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-lg);
+}
+.quicklink:hover::after{
+  color:var(--burgundy); transform:translateX(4px);
+}
+.quicklink .icon{
+  font-family:var(--display);
+  font-size:1.5rem;
+  font-style:italic;
+  color:var(--burgundy);
+  margin-bottom:8px;
+  display:block;
+}
+.quicklink h3{
+  margin:0 0 6px;
+  font-family:var(--display);
+  font-size:1.35rem;
+  font-weight:400;
+  letter-spacing:-.01em;
+}
+.quicklink p{
+  margin:0; font-size:.88rem;
+  color:var(--muted); line-height:1.5;
+}
+
+/* ============================================================
+   NOTES VIEW · question bank
+   ============================================================ */
+.toolbar{
+  display:flex; gap:12px; flex-wrap:wrap;
+  margin:20px 0 24px;
+  align-items:center;
+}
+.search{
+  flex:1; min-width:220px;
+  background:var(--cream);
+  border:1px solid var(--rule);
+  padding:11px 18px 11px 44px;
+  border-radius:999px;
+  font-family:var(--sans);
+  font-size:.95rem;
+  color:var(--ink);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236b5e4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.3-4.3'/></svg>");
+  background-repeat:no-repeat;
+  background-position:16px center;
+  outline:none;
+  transition:border-color .2s;
+}
+.search:focus{ border-color:var(--ink); }
+
+.chips{ display:flex; gap:6px; flex-wrap:wrap; }
+.chip{
+  background:var(--cream);
+  border:1px solid var(--rule);
+  padding:7px 14px;
+  font-size:.8rem;
+  font-weight:600;
+  border-radius:999px;
+  cursor:pointer;
+  color:var(--muted);
+  font-family:var(--sans);
+  transition:all .2s;
+}
+.chip:hover{ border-color:var(--ink); color:var(--ink); }
+.chip.active{
+  background:var(--ink); color:var(--cream);
+  border-color:var(--ink);
+}
+.chip.freq-high.active{ background:var(--burgundy); border-color:var(--burgundy); }
+.chip.freq-mid.active{ background:var(--gold); border-color:var(--gold); color:var(--ink); }
+
+.q-list{ display:flex; flex-direction:column; gap:14px; }
+
+.q-card{
+  background:var(--cream);
+  border:1px solid var(--rule);
+  border-radius:14px;
+  padding:20px 24px;
+  position:relative;
+  transition:all .2s;
+}
+.q-card:hover{
+  border-color:var(--ink);
+  box-shadow:var(--shadow);
+}
+.q-card.studied{
+  background:linear-gradient(var(--cream),var(--cream)) padding-box;
+  border-color:var(--success);
+}
+.q-card.studied::before{
+  content:"✓ Studied";
+  position:absolute; top:-10px; right:20px;
+  background:var(--success); color:#fff;
+  font-size:.7rem; padding:3px 10px;
+  border-radius:999px;
+  font-family:var(--sans); font-weight:600;
+  letter-spacing:.05em;
+}
+.q-head{
+  display:flex; justify-content:space-between;
+  align-items:flex-start; gap:16px; cursor:pointer;
+}
+.q-meta{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.tag{
+  font-family:var(--mono);
+  font-size:.68rem;
+  padding:3px 9px;
+  border-radius:4px;
+  font-weight:600;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.tag-unit{ background:var(--paper-2); color:var(--ink); }
+.tag-marks{ background:var(--ink); color:var(--cream); }
+.tag-high{ background:var(--burgundy); color:var(--cream); }
+.tag-mid{ background:var(--gold); color:var(--ink); }
+.tag-low{ background:var(--sage); color:var(--cream); }
+.tag-star{ background:var(--gold-soft); color:var(--ink); }
+
+.q-title{
+  font-family:var(--serif);
+  font-size:1.12rem;
+  font-weight:600;
+  margin:0;
+  line-height:1.45;
+  color:var(--ink);
+}
+.q-toggle{
+  background:transparent; border:1px solid var(--rule);
+  width:36px; height:36px; border-radius:50%;
+  cursor:pointer; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; color:var(--muted);
+  transition:all .2s;
+}
+.q-toggle:hover{ border-color:var(--ink); color:var(--ink); }
+.q-card.open .q-toggle{ background:var(--ink); color:var(--cream); transform:rotate(180deg); }
+
+.q-body{
+  display:none;
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px dashed var(--rule);
+  font-size:.95rem;
+  animation:fadeUp .3s ease both;
+}
+.q-card.open .q-body{ display:block; }
+
+.q-body h4{
+  font-family:var(--display);
+  font-size:1.15rem;
+  font-weight:400;
+  margin:18px 0 8px;
+  color:var(--burgundy);
+  font-style:italic;
+}
+.q-body h4:first-child{ margin-top:0; }
+.q-body ul, .q-body ol{ padding-left:20px; }
+.q-body li{ margin:4px 0; }
+.q-body p{ margin:8px 0; }
+.q-body strong{ color:var(--burgundy-dark); }
+
+.q-body table{
+  width:100%; border-collapse:collapse;
+  margin:14px 0; font-size:.88rem;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:8px; overflow:hidden;
+}
+.q-body th{
+  background:var(--ink); color:var(--cream);
+  padding:10px 12px; text-align:left;
+  font-family:var(--sans); font-weight:600;
+  font-size:.8rem;
+  letter-spacing:.05em; text-transform:uppercase;
+}
+.q-body td{
+  padding:9px 12px;
+  border-top:1px solid var(--rule);
+}
+.q-body tr:nth-child(even) td{ background:var(--paper-2); }
+
+.q-body pre{
+  background:var(--ink); color:var(--gold-soft);
+  padding:16px 18px;
+  border-radius:8px;
+  overflow-x:auto;
+  font-family:var(--mono);
+  font-size:.78rem;
+  line-height:1.5;
+  margin:14px 0;
+}
+
+.q-actions{
+  display:flex; gap:10px;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px dashed var(--rule);
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--rule);
+  padding:8px 16px;
+  font-family:var(--sans);
+  font-size:.82rem; font-weight:600;
+  border-radius:999px;
+  cursor:pointer;
+  color:var(--ink);
+  transition:all .2s;
+}
+.btn-ghost:hover{ border-color:var(--ink); background:var(--ink); color:var(--cream); }
+.btn-ghost.studied-btn.done{ background:var(--success); border-color:var(--success); color:#fff; }
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+.flash-stage{
+  max-width:680px;
+  margin:30px auto;
+  text-align:center;
+}
+.flash-progress{
+  font-family:var(--mono);
+  font-size:.85rem;
+  color:var(--muted);
+  margin-bottom:20px;
+  letter-spacing:.1em;
+}
+.flashcard{
+  perspective:1400px;
+  height:320px;
+  margin-bottom:24px;
+  cursor:pointer;
+}
+.flashcard-inner{
+  position:relative; width:100%; height:100%;
+  transition:transform .7s cubic-bezier(.22,.87,.3,1);
+  transform-style:preserve-3d;
+}
+.flashcard.flipped .flashcard-inner{ transform:rotateY(180deg); }
+.flash-side{
+  position:absolute; inset:0;
+  backface-visibility:hidden;
+  border-radius:20px;
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+  overflow:hidden;
+}
+.flash-front{
+  background: linear-gradient(135deg, var(--cream) 0%, var(--paper-2) 100%);
+  border:1px solid var(--rule);
+}
+.flash-back{
+  background: linear-gradient(135deg, var(--ink) 0%, #2a1f1a 100%);
+  color:var(--cream);
+  transform:rotateY(180deg);
+}
+.flash-back::before{
+  content:"";
+  position:absolute; right:-60px; top:-60px;
+  width:220px; height:220px;
+  background:radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  opacity:.25;
+}
+.flash-label{
+  font-family:var(--serif);
+  font-size:.7rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+.flash-back .flash-label{ color:var(--gold); }
+.flash-front .q{
+  font-family:var(--display);
+  font-size:clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight:400;
+  line-height:1.15;
+  color:var(--ink);
+  letter-spacing:-.01em;
+  max-width:22ch;
+}
+.flash-back .a{
+  font-family:var(--serif);
+  font-size:1.05rem;
+  line-height:1.55;
+  max-width:48ch;
+  position:relative; z-index:1;
+}
+.flash-hint{
+  position:absolute; bottom:18px; left:0; right:0;
+  font-family:var(--mono);
+  font-size:.7rem;
+  opacity:.5;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.flash-controls{
+  display:flex; gap:12px; justify-content:center; margin-top:8px;
+}
+.btn{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:.9rem;
+  padding:12px 24px;
+  border-radius:999px;
+  border:0;
+  cursor:pointer;
+  transition:all .2s;
+  letter-spacing:.01em;
+}
+.btn-primary{
+  background:var(--ink); color:var(--cream);
+  box-shadow:var(--shadow);
+}
+.btn-primary:hover{ background:var(--burgundy); transform:translateY(-1px); }
+.btn-secondary{
+  background:var(--cream); color:var(--ink);
+  border:1px solid var(--rule);
+}
+.btn-secondary:hover{ border-color:var(--ink); }
+.btn-accent{
+  background:var(--gold); color:var(--ink);
+}
+.btn-accent:hover{ background:var(--burgundy); color:var(--cream); }
+.btn:disabled{ opacity:.4; cursor:not-allowed; }
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+.quiz-stage{ max-width:760px; margin:30px auto; }
+.quiz-header{
+  display:flex; justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  padding-bottom:16px;
+  border-bottom:1px dashed var(--rule);
+}
+.quiz-score{
+  font-family:var(--display); font-style:italic;
+  font-size:1.3rem;
+  color:var(--burgundy);
+}
+.quiz-progress{
+  font-family:var(--mono); font-size:.85rem;
+  letter-spacing:.08em; color:var(--muted);
+}
+.quiz-q{
+  background:var(--cream);
+  border:1px solid var(--rule);
+  border-radius:18px;
+  padding:32px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+.quiz-q .q-num{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--burgundy);
+  font-weight:600;
+  margin-bottom:8px;
+}
+.quiz-q h3{
+  font-family:var(--serif);
+  font-size:1.3rem;
+  line-height:1.4;
+  font-weight:600;
+  margin:0 0 24px;
+}
+.quiz-options{ display:flex; flex-direction:column; gap:10px; }
+.quiz-opt{
+  background:var(--paper);
+  border:1.5px solid var(--rule);
+  border-radius:12px;
+  padding:14px 18px;
+  text-align:left;
+  cursor:pointer;
+  font-family:var(--sans);
+  font-size:.95rem;
+  color:var(--ink);
+  transition:all .2s;
+  display:flex; gap:12px; align-items:center;
+}
+.quiz-opt .letter{
+  width:28px; height:28px;
+  background:var(--cream);
+  border:1px solid var(--rule);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-weight:600; font-size:.82rem;
+  flex-shrink:0;
+  transition:all .2s;
+}
+.quiz-opt:hover:not(:disabled){
+  border-color:var(--ink); background:var(--cream);
+}
+.quiz-opt:hover:not(:disabled) .letter{
+  background:var(--ink); color:var(--cream); border-color:var(--ink);
+}
+.quiz-opt.correct{
+  background:#e8f1e3; border-color:var(--success); color:var(--success);
+  font-weight:600;
+}
+.quiz-opt.correct .letter{ background:var(--success); color:#fff; border-color:var(--success); }
+.quiz-opt.wrong{
+  background:#f6e3e0; border-color:var(--danger); color:var(--danger);
+}
+.quiz-opt.wrong .letter{ background:var(--danger); color:#fff; border-color:var(--danger); }
+.quiz-opt:disabled{ cursor:default; }
+
+.quiz-explain{
+  margin-top:18px; padding:14px 18px;
+  background:var(--paper-2);
+  border-left:3px solid var(--gold);
+  border-radius:8px;
+  font-family:var(--serif);
+  font-size:.95rem;
+  font-style:italic;
+  display:none;
+}
+.quiz-explain.show{ display:block; animation:fadeUp .3s ease both; }
+.quiz-explain strong{ font-style:normal; color:var(--burgundy); }
+
+.quiz-result{
+  text-align:center; padding:40px 20px;
+}
+.quiz-result .score-big{
+  font-family:var(--display);
+  font-size:clamp(5rem, 12vw, 8rem);
+  line-height:1;
+  font-weight:400;
+  color:var(--burgundy);
+  font-style:italic;
+}
+.quiz-result .score-big .pct{ color:var(--ink); }
+.quiz-result .score-big em{ font-size:.5em; color:var(--muted); }
+.quiz-result .grade{
+  font-family:var(--serif);
+  font-size:1.4rem;
+  margin:16px 0 28px;
+  font-style:italic;
+}
+
+/* ============================================================
+   MOCK EXAM
+   ============================================================ */
+.exam-intro{
+  max-width:720px; margin:20px auto;
+  background:var(--cream);
+  border:1px solid var(--rule);
+  border-radius:18px;
+  padding:40px;
+  text-align:center;
+}
+.exam-intro h3{
+  font-family:var(--display);
+  font-size:2rem; font-weight:400;
+  margin:0 0 12px;
+  letter-spacing:-.01em;
+}
+.exam-meta{
+  display:flex; justify-content:center; gap:28px;
+  margin:20px 0 28px;
+  flex-wrap:wrap;
+}
+.exam-meta > div{
+  text-align:center;
+}
+.exam-meta .n{
+  font-family:var(--display); font-style:italic;
+  font-size:2rem; color:var(--burgundy);
+  line-height:1;
+}
+.exam-meta .l{
+  font-family:var(--serif);
+  font-size:.75rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--muted);
+  margin-top:6px;
+}
+.paper-select{
+  display:flex; gap:10px; justify-content:center;
+  flex-wrap:wrap; margin:20px 0;
+}
+
+.exam-area{
+  background:var(--cream);
+  border:1px solid var(--rule);
+  border-radius:18px;
+  padding:36px 40px;
+  box-shadow:var(--shadow);
+  display:none;
+}
+.exam-area.active{ display:block; }
+.exam-header{
+  display:flex; justify-content:space-between;
+  align-items:center;
+  padding-bottom:20px;
+  margin-bottom:24px;
+  border-bottom:3px double var(--ink);
+}
+.exam-title-block{}
+.exam-title-block .code{
+  font-family:var(--mono); font-size:.78rem;
+  letter-spacing:.15em; color:var(--muted);
+}
+.exam-title-block h3{
+  font-family:var(--display);
+  font-size:1.6rem; font-weight:400;
+  margin:2px 0 0;
+}
+.timer{
+  font-family:var(--mono);
+  font-size:1.6rem;
+  font-weight:600;
+  padding:10px 20px;
+  border:2px solid var(--ink);
+  border-radius:10px;
+  background:var(--paper-2);
+}
+.timer.warn{ border-color:var(--danger); color:var(--danger); animation:pulse 1s infinite; }
+@keyframes pulse{ 50%{ opacity:.6; }}
+
+.exam-section{
+  margin-bottom:32px;
+}
+.exam-section h4{
+  font-family:var(--display);
+  font-size:1.3rem; font-weight:400;
+  font-style:italic;
+  margin:0 0 4px;
+  color:var(--burgundy);
+}
+.exam-section .note{
+  font-family:var(--serif);
+  font-size:.88rem; color:var(--muted);
+  font-style:italic; margin-bottom:14px;
+}
+.exam-q{
+  margin:10px 0;
+  padding:12px 14px;
+  border-radius:8px;
+  font-family:var(--serif);
+  font-size:1.02rem;
+  line-height:1.5;
+  background:var(--paper);
+  display:flex; gap:12px;
+  align-items:flex-start;
+  cursor:pointer;
+  transition:background .15s;
+}
+.exam-q:hover{ background:var(--paper-2); }
+.exam-q .mark{
+  width:22px; height:22px;
+  border:1.5px solid var(--rule);
+  border-radius:4px; flex-shrink:0;
+  margin-top:2px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.9rem; font-weight:700;
+  color:transparent;
+  transition:all .15s;
+}
+.exam-q.done .mark{
+  background:var(--success); border-color:var(--success); color:#fff;
+}
+.exam-q .letter{ font-weight:600; color:var(--burgundy); min-width:1.5ch; font-family:var(--mono); }
+
+/* ============================================================
+   DIAGRAMS
+   ============================================================ */
+.diagrams-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+  gap:20px;
+  margin-top:24px;
+}
+.diagram-card{
+  background:var(--cream);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  padding:28px;
+  transition:all .25s;
+}
+.diagram-card:hover{
+  box-shadow:var(--shadow-lg);
+  transform:translateY(-3px);
+}
+.diagram-card h4{
+  font-family:var(--display);
+  font-size:1.3rem; font-weight:400;
+  font-style:italic;
+  margin:0 0 14px;
+  color:var(--burgundy);
+}
+.diagram-card svg{
+  width:100%; height:auto;
+  margin-bottom:10px;
+}
+.diagram-card p{
+  font-family:var(--serif);
+  font-size:.9rem; color:var(--muted);
+  margin:10px 0 0;
+  font-style:italic;
+}
+
+/* ============================================================
+   REVISION PLAN
+   ============================================================ */
+.plan-tabs{
+  display:inline-flex;
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:4px; margin-bottom:24px;
+}
+.plan-tabs button{
+  background:transparent; border:0;
+  font-family:var(--sans); font-weight:600; font-size:.85rem;
+  padding:8px 20px;
+  border-radius:999px;
+  cursor:pointer; color:var(--muted);
+  transition:all .2s;
+}
+.plan-tabs button.active{
+  background:var(--ink); color:var(--cream);
+}
+.plan-step{
+  display:flex; gap:18px;
+  padding:16px 20px;
+  background:var(--cream);
+  border:1px solid var(--rule);
+  border-radius:12px;
+  margin-bottom:10px;
+  transition:all .2s;
+  cursor:pointer;
+}
+.plan-step:hover{ border-color:var(--ink); }
+.plan-step.done{
+  background:var(--paper-2);
+  border-color:var(--success);
+}
+.plan-step.done .step-body{ text-decoration:line-through; opacity:.6; }
+.plan-check{
+  width:26px; height:26px;
+  border:1.5px solid var(--rule);
+  border-radius:8px;
+  flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  color:transparent;
+  font-weight:700;
+  margin-top:4px;
+  transition:all .2s;
+}
+.plan-step.done .plan-check{
+  background:var(--success); border-color:var(--success); color:#fff;
+}
+.plan-time{
+  font-family:var(--mono);
+  font-size:.85rem;
+  color:var(--burgundy);
+  font-weight:600;
+  min-width:110px;
+  padding-top:2px;
+}
+.step-body strong{
+  font-family:var(--serif);
+  font-size:1.05rem;
+  color:var(--ink);
+  display:block;
+  margin-bottom:2px;
+}
+.step-body span{
+  color:var(--muted);
+  font-size:.88rem;
+}
+
+/* ============================================================
+   DODO (Do-or-Die) LIST
+   ============================================================ */
+.dodo-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:12px;
+  margin-top:20px;
+}
+.dodo-item{
+  background:var(--cream);
+  border:1px solid var(--rule);
+  border-radius:10px;
+  padding:14px 16px;
+  display:flex; gap:12px;
+  align-items:center;
+  font-family:var(--serif);
+  font-size:.95rem;
+  transition:all .2s;
+  cursor:pointer;
+}
+.dodo-item:hover{ border-color:var(--ink); transform:translateX(3px); }
+.dodo-item.done{ background:var(--paper-2); }
+.dodo-item.done .dodo-text{ text-decoration:line-through; opacity:.55; }
+.dodo-num{
+  font-family:var(--display); font-style:italic;
+  font-size:1.5rem;
+  color:var(--burgundy);
+  line-height:1;
+  min-width:30px;
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast{
+  position:fixed; bottom:24px; left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:var(--ink); color:var(--cream);
+  padding:12px 24px;
+  border-radius:999px;
+  font-family:var(--sans); font-size:.88rem; font-weight:500;
+  box-shadow:var(--shadow-lg);
+  z-index:200;
+  transition:transform .35s cubic-bezier(.22,.87,.3,1);
+  pointer-events:none;
+}
+.toast.show{ transform:translateX(-50%) translateY(0); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  max-width:1200px;
+  margin:60px auto 30px;
+  padding:24px 28px;
+  text-align:center;
+  border-top:1px solid var(--rule);
+  font-family:var(--serif);
+  font-style:italic;
+  color:var(--muted);
+  font-size:.88rem;
+}
+footer em{ color:var(--burgundy); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 780px){
+  .masthead-inner{ padding:12px 18px; gap:12px; }
+  .brand{ font-size:1.5rem; }
+  .tagline{ display:none; }
+  .nav{ order:3; width:100%; overflow-x:auto; justify-content:flex-start; }
+  .nav button{ padding:7px 12px; font-size:.75rem; white-space:nowrap; }
+  .container{ padding:22px 18px 60px; }
+  .hero{ padding:32px 22px; }
+  .exam-area{ padding:24px 20px; }
+  .exam-header{ flex-direction:column; align-items:flex-start; gap:14px; }
+  .flashcard{ height:280px; }
+  .flash-side{ padding:28px 20px; }
+  .stat-card .value{ font-size:2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     MASTHEAD
+============================================================ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="dot"></span>DSMM <em>Lab</em>
+    </div>
+    <div class="tagline">AKTU KOE-094 · Interactive Exam Prep</div>
+    <nav class="nav" id="nav">
+      <button data-view="home" class="active">Home</button>
+      <button data-view="notes">Notes</button>
+      <button data-view="cards">Flashcards</button>
+      <button data-view="quiz">Quiz</button>
+      <button data-view="exam">Mock Exam</button>
+      <button data-view="diagrams">Diagrams</button>
+      <button data-view="plan">Revision</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ============================================================
+     HOME / DASHBOARD
+============================================================ -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="hero-badge">B.Tech · 8th Sem · Open Elective</div>
+    <h1>Master <em>Digital &amp; Social Media Marketing</em> in one focused session.</h1>
+    <p>Your complete AKTU KOE-094 prep — 40 high-probability questions, timed mock exams, flashcards, and quizzes — built from three years of real papers.</p>
+    <button class="hero-cta" onclick="go('notes')">Start Studying</button>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"><!-- injected --></div>
+
+  <h2 class="section-title">Jump <em>in</em></h2>
+  <div class="quicklinks">
+    <button class="quicklink" onclick="go('notes')">
+      <span class="icon">i.</span>
+      <h3>Smart Notes</h3>
+      <p>40 predicted questions with AKTU-style model answers, searchable by unit and frequency.</p>
+    </button>
+    <button class="quicklink" onclick="go('cards')">
+      <span class="icon">ii.</span>
+      <h3>Flashcards</h3>
+      <p>Flip through every 2-mark definition. Perfect for Section-A quick recall.</p>
+    </button>
+    <button class="quicklink" onclick="go('quiz')">
+      <span class="icon">iii.</span>
+      <h3>Quick Quiz</h3>
+      <p>15 auto-generated multiple-choice questions with instant feedback.</p>
+    </button>
+    <button class="quicklink" onclick="go('exam')">
+      <span class="icon">iv.</span>
+      <h3>Mock Exam</h3>
+      <p>3-hour timed simulator using the real AKTU paper format. Three papers to choose from.</p>
+    </button>
+    <button class="quicklink" onclick="go('diagrams')">
+      <span class="icon">v.</span>
+      <h3>Diagram Gallery</h3>
+      <p>The six must-draw diagrams — Consumer Journey, STP, SEO flow, and more.</p>
+    </button>
+    <button class="quicklink" onclick="go('plan')">
+      <span class="icon">vi.</span>
+      <h3>Revision Plan</h3>
+      <p>Interactive 2-hour and 4-hour last-day schedules with a tickable checklist.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     NOTES
+============================================================ -->
+<section class="view" id="view-notes">
+  <h1 class="title">Smart <em>Notes</em></h1>
+  <p class="subtitle">Every predicted question with AKTU-style model answers. Click any card to expand. Mark as studied to track your progress across sessions.</p>
+
+  <div class="toolbar">
+    <input class="search" id="search" placeholder="Search questions, keywords, topics…" />
+    <div class="chips" id="unitChips">
+      <button class="chip active" data-unit="all">All Units</button>
+      <button class="chip" data-unit="I">Unit I</button>
+      <button class="chip" data-unit="II">Unit II</button>
+      <button class="chip" data-unit="III">Unit III</button>
+      <button class="chip" data-unit="IV">Unit IV</button>
+      <button class="chip" data-unit="V">Unit V</button>
+    </div>
+    <div class="chips">
+      <button class="chip freq-high" data-freq="high">★ High Freq</button>
+      <button class="chip" data-freq="star">⭐ Must-do</button>
+    </div>
+  </div>
+
+  <div class="q-list" id="qList"><!-- injected --></div>
+</section>
+
+<!-- ============================================================
+     FLASHCARDS
+============================================================ -->
+<section class="view" id="view-cards">
+  <h1 class="title">Flash<em>cards</em></h1>
+  <p class="subtitle">Section-A definitions — tap the card to flip. Works offline, progress is saved.</p>
+
+  <div class="flash-stage">
+    <div class="flash-progress" id="flashProgress">Card 1 of 24</div>
+    <div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flash-side flash-front">
+          <div class="flash-label">Question</div>
+          <div class="q" id="flashQ">Loading…</div>
+          <div class="flash-hint">Tap to flip</div>
+        </div>
+        <div class="flash-side flash-back">
+          <div class="flash-label">Answer</div>
+          <div class="a" id="flashA"></div>
+          <div class="flash-hint">Tap to flip back</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-controls">
+      <button class="btn btn-secondary" onclick="flashPrev()">← Previous</button>
+      <button class="btn btn-accent" onclick="flashShuffle()">Shuffle</button>
+      <button class="btn btn-primary" onclick="flashNext()">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     QUIZ
+============================================================ -->
+<section class="view" id="view-quiz">
+  <h1 class="title">Quick <em>Quiz</em></h1>
+  <p class="subtitle">15 randomised multiple-choice questions to check your recall. Instant feedback on every answer.</p>
+
+  <div class="quiz-stage" id="quizStage">
+    <div class="quiz-header">
+      <div class="quiz-progress" id="quizProg">Q 1 / 15</div>
+      <div class="quiz-score" id="quizScore">Score: 0</div>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MOCK EXAM
+============================================================ -->
+<section class="view" id="view-exam">
+  <h1 class="title">Mock <em>Exam</em></h1>
+  <p class="subtitle">Three predicted papers in the real AKTU KOE-094 format: Section A (10 × 2), Section B (3 of 5 × 10), Section C (5 questions with OR × 10). 3-hour timer included.</p>
+
+  <div class="exam-intro" id="examIntro">
+    <h3>Pick your paper</h3>
+    <div class="exam-meta">
+      <div><div class="n">100</div><div class="l">Marks</div></div>
+      <div><div class="n">3 hrs</div><div class="l">Duration</div></div>
+      <div><div class="n">3</div><div class="l">Sections</div></div>
+    </div>
+    <div class="paper-select">
+      <button class="btn btn-primary" onclick="startExam(1)">Start Paper 1</button>
+      <button class="btn btn-primary" onclick="startExam(2)">Start Paper 2</button>
+      <button class="btn btn-primary" onclick="startExam(3)">Start Paper 3</button>
+    </div>
+    <p style="font-family:var(--serif); font-style:italic; color:var(--muted); margin-top:18px; font-size:.9rem;">
+      Click any question to mark it as attempted. Use this as a self-test — write full answers in a notebook alongside.
+    </p>
+  </div>
+
+  <div class="exam-area" id="examArea">
+    <div class="exam-header">
+      <div class="exam-title-block">
+        <div class="code">KOE-094 · B.Tech 8th Sem</div>
+        <h3 id="examTitle">Predicted Paper 1</h3>
+      </div>
+      <div class="timer" id="timer">03:00:00</div>
+    </div>
+    <div id="examBody"></div>
+    <div style="margin-top:24px; display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
+      <button class="btn btn-secondary" onclick="endExam()">End Exam</button>
+      <button class="btn btn-primary" onclick="backToIntro()">Back to Papers</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DIAGRAMS
+============================================================ -->
+<section class="view" id="view-diagrams">
+  <h1 class="title">Diagram <em>Gallery</em></h1>
+  <p class="subtitle">Memorise these six. Each is worth 2–3 marks when you draw it correctly in an answer.</p>
+  <div class="diagrams-grid" id="diagramsGrid"><!-- injected --></div>
+</section>
+
+<!-- ============================================================
+     REVISION PLAN
+============================================================ -->
+<section class="view" id="view-plan">
+  <h1 class="title">Revision <em>Plan</em></h1>
+  <p class="subtitle">Last-day strategy with a tickable checklist. Pick your available window.</p>
+
+  <div class="plan-tabs">
+    <button class="active" data-plan="2h" onclick="switchPlan('2h')">2-Hour Sprint</button>
+    <button data-plan="4h" onclick="switchPlan('4h')">4-Hour Deep Plan</button>
+  </div>
+
+  <div id="planList"></div>
+
+  <hr class="rule-thick">
+
+  <h2 class="section-title">Top 15 <em>Do-or-Die</em> topics</h2>
+  <p class="subtitle">Mastering just these covers an estimated 85 marks out of 100.</p>
+  <div class="dodo-list" id="dodoList"></div>
+</section>
+
+</main>
+
+<footer>
+  DSMM Lab — built for AKTU B.Tech students. Based on <em>2022, 2023 &amp; June-2024</em> papers for KOE-094.
+  <br>Your progress is saved locally in your browser. Good luck.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA LAYER
+   ============================================================ */
+const QUESTIONS = [
+  // UNIT I
+  {id:1, unit:"I", marks:2, freq:"high",  star:false, q:"Define Digital Marketing.",
+   a:"<p>Digital Marketing is the promotion of products or services using <strong>digital channels</strong> such as search engines, social media, email, websites, and mobile apps to reach and engage consumers in a <strong>measurable, targeted, and interactive</strong> manner.</p>"},
+  {id:2, unit:"I", marks:2, freq:"high",  star:false, q:"What is Inbound Marketing?",
+   a:"<p>Inbound Marketing is a strategy that <strong>attracts customers</strong> by creating valuable content and experiences tailored to them (blogs, SEO, social media), rather than interrupting them with outbound ads.</p>"},
+  {id:3, unit:"I", marks:2, freq:"high",  star:false, q:"Define Digital Consumer.",
+   a:"<p>A Digital Consumer is an individual who uses internet-enabled devices to <strong>search, evaluate, purchase, and review</strong> products/services, expecting personalised, convenient, and real-time digital experiences.</p>"},
+  {id:4, unit:"I", marks:2, freq:"mid",   star:false, q:"What is the Digital Marketing Landscape?",
+   a:"<p>The digital marketing landscape is the overall ecosystem of <strong>owned, earned, and paid</strong> digital channels — websites, social media, SEO, SEM, email, mobile, and analytics — through which brands interact with consumers.</p>"},
+  {id:5, unit:"I", marks:10, freq:"high", star:true,  q:"Differentiate Traditional Marketing vs Digital Marketing.",
+   a:`<h4>Definition</h4><p>Traditional marketing uses <strong>offline channels</strong> (TV, print, radio, billboards) to reach a mass audience, whereas Digital marketing uses <strong>online channels</strong> (search, social, email, mobile) to reach targeted audiences with measurable, two-way communication.</p>
+     <h4>Comparison Table</h4>
+     <table><thead><tr><th>Basis</th><th>Traditional</th><th>Digital</th></tr></thead><tbody>
+     <tr><td>Medium</td><td>TV, Radio, Print, Hoardings</td><td>Website, Social, Email, SEO/SEM</td></tr>
+     <tr><td>Communication</td><td>One-way (broadcast)</td><td>Two-way (interactive)</td></tr>
+     <tr><td>Targeting</td><td>Mass, broad</td><td>Segmented, personalised</td></tr>
+     <tr><td>Cost</td><td>High (ad slots, printing)</td><td>Low to moderate, pay-per-click</td></tr>
+     <tr><td>Measurability</td><td>Hard to measure ROI</td><td>Fully measurable</td></tr>
+     <tr><td>Reach</td><td>Local/regional</td><td>Global, 24×7</td></tr>
+     <tr><td>Speed</td><td>Slow (days/weeks)</td><td>Instant (real-time)</td></tr>
+     <tr><td>Feedback</td><td>Delayed surveys</td><td>Instant likes, comments</td></tr>
+     </tbody></table>
+     <h4>Key Points</h4>
+     <ul><li>Digital is <strong>data-driven</strong>; traditional is intuition-driven.</li>
+     <li>Digital allows <strong>retargeting</strong> lost customers.</li>
+     <li>Traditional still works for mass-brand recall (FMCG, political).</li>
+     <li>Digital provides granular KPIs (CPM, CPC, CPA, ROAS).</li>
+     <li>Modern brands use an integrated <strong>omnichannel</strong> approach.</li></ul>
+     <h4>Conclusion</h4>
+     <p>While traditional marketing builds mass awareness, digital marketing offers cost-effective, measurable, and interactive engagement — making it indispensable for 21st-century brands.</p>`},
+  {id:6, unit:"I", marks:10, freq:"high", star:true,  q:"Discuss the trends driving the shift to Digital Marketing.",
+   a:`<h4>Definition</h4><p>The "digital shift" refers to brands reallocating budgets from TV/print to search, social, and mobile because consumers increasingly live online.</p>
+     <h4>Major Trends</h4>
+     <ol><li><strong>Internet &amp; Smartphone Penetration</strong> — 750M+ Indian internet users; mobile-first audience.</li>
+     <li><strong>Rise of Social Media</strong> — Facebook, Instagram, LinkedIn, YouTube host billions daily.</li>
+     <li><strong>Data &amp; Analytics Maturity</strong> — Google Analytics, Meta Pixel enable real-time ROI tracking.</li>
+     <li><strong>Personalisation &amp; AI</strong> — Recommendation engines (Netflix, Amazon).</li>
+     <li><strong>Cost-Effectiveness</strong> — Pay-per-click lowers barriers for SMEs.</li>
+     <li><strong>Content Consumption Shift</strong> — OTT, YouTube, podcasts replace TV.</li>
+     <li><strong>Two-way Engagement</strong> — Consumers interact, review, co-create.</li>
+     <li><strong>Pandemic Acceleration</strong> — COVID-19 permanently digitised commerce.</li>
+     <li><strong>Programmatic Advertising</strong> — Auto-bidding on ad exchanges.</li>
+     <li><strong>Influencer Economy</strong> — Micro-influencers replace celebrity endorsements.</li></ol>
+     <h4>Diagram — Shift Flow</h4>
+     <pre>   TRADITIONAL MEDIA                DIGITAL MEDIA
+ ┌──────────────────┐           ┌──────────────────┐
+ │  TV  Print  Radio│  ──►      │  Search  Social  │
+ │  Hoardings       │           │  Email   Mobile  │
+ └──────────────────┘           │  OTT     Apps    │
+       Drivers:                 └──────────────────┘
+  Internet ▲  Mobile ▲  Data ▲  Personalisation ▲
+  Cost ▼    Attention-span ▼   Interactivity ▲</pre>
+     <h4>Conclusion</h4><p>The shift is driven by technology, consumer behaviour, and measurability. Brands that do not digitise risk losing relevance to nimble, data-driven competitors.</p>`},
+  {id:7, unit:"I", marks:10, freq:"high", star:true, q:"Explain the Digital Consumer Journey with a diagram.",
+   a:`<h4>Definition</h4><p>The Digital Consumer Journey is the end-to-end path a consumer travels across digital touchpoints — from first becoming aware of a need to post-purchase advocacy.</p>
+     <h4>The 5 Stages (5-A Model — Kotler)</h4>
+     <ol><li><strong>Aware</strong> — Consumer sees an ad, social post, or organic search result.</li>
+     <li><strong>Appeal</strong> — Brand shortlisted based on message / creatives.</li>
+     <li><strong>Ask</strong> — Research: reviews, comparisons, YouTube demos.</li>
+     <li><strong>Act</strong> — Purchase via website, app, or marketplace.</li>
+     <li><strong>Advocate</strong> — Shares review, refers friends, posts UGC.</li></ol>
+     <h4>Diagram — Funnel</h4>
+     <pre>       ┌─────────────────────────────┐
+       │        AWARE                │  ← SEO, ads, social reach
+       └────────────┬────────────────┘
+             ┌──────┴──────┐
+             │   APPEAL    │         ← Content, branding
+             └──────┬──────┘
+              ┌────┴────┐
+              │   ASK   │            ← Reviews, comparison
+              └────┬────┘
+               ┌──┴──┐
+               │ ACT │               ← Checkout / conversion
+               └──┬──┘
+                ┌┴┐
+                │A│  ADVOCATE        ← UGC, referrals
+                └─┘</pre>
+     <h4>Key Touchpoints</h4>
+     <ul><li>Aware → Google Ads, Instagram reels, influencer mentions.</li>
+     <li>Appeal → Landing page, brand video, testimonials.</li>
+     <li>Ask → Reviews, YouTube unboxings, chatbot.</li>
+     <li>Act → Website UX, UPI/one-click pay, retargeting.</li>
+     <li>Advocate → Referral programme, review emails, share buttons.</li></ul>
+     <h4>Conclusion</h4><p>Understanding the digital consumer journey lets marketers deliver the right message, on the right channel, at the right moment — converting awareness into advocacy.</p>`},
+  {id:8, unit:"I", marks:10, freq:"mid", star:false, q:"Explain marketing strategies for the digital world.",
+   a:`<h4>Definition</h4><p>Digital marketing strategies are planned approaches to reach, engage, and convert online audiences using a mix of owned, earned, and paid media.</p>
+     <h4>Core Strategies</h4>
+     <ol><li><strong>Content Marketing</strong> — Blogs, videos, infographics.</li>
+     <li><strong>SEO</strong> — On-page and off-page optimisation.</li>
+     <li><strong>SEM / PPC</strong> — Paid search ads.</li>
+     <li><strong>Social Media Marketing</strong> — Platform-specific content and ads.</li>
+     <li><strong>Email Marketing</strong> — Newsletters, drip campaigns.</li>
+     <li><strong>Influencer Marketing</strong> — Creator partnerships.</li>
+     <li><strong>Affiliate Marketing</strong> — Revenue-share with publishers.</li>
+     <li><strong>Mobile Marketing</strong> — SMS, push, in-app ads.</li>
+     <li><strong>Video Marketing</strong> — YouTube, reels, OTT.</li>
+     <li><strong>Analytics-led Optimisation</strong> — A/B testing, funnel analysis.</li></ol>
+     <h4>Key Points</h4>
+     <ul><li>Follow the <strong>SOSTAC framework</strong>.</li>
+     <li>Set <strong>SMART goals</strong>.</li>
+     <li>Integrate <strong>omnichannel</strong> messaging.</li>
+     <li>Data + creativity = winning formula.</li></ul>
+     <h4>Conclusion</h4><p>An effective digital strategy is a blend of attract → engage → convert → retain, supported by analytics and adapted to the evolving consumer journey.</p>`},
+
+  // UNIT II
+  {id:9, unit:"II", marks:2, freq:"high", star:false, q:"Define Blogging.",
+   a:"<p>Blogging is the practice of publishing <strong>regular, topical articles</strong> on a website to inform, entertain, or engage an audience, while building brand authority, SEO value, and inbound traffic.</p>"},
+  {id:10, unit:"II", marks:2, freq:"high", star:false, q:"What is Content Planning?",
+   a:"<p>Content Planning is the systematic process of <strong>researching, creating, scheduling, and distributing</strong> content aligned to audience needs, business goals, and SEO keywords.</p>"},
+  {id:11, unit:"II", marks:2, freq:"high", star:false, q:"Define Social Media Strategy.",
+   a:"<p>A documented plan outlining the <strong>goals, target audience, platforms, content mix, posting schedule, and KPIs</strong> used to achieve marketing objectives through social media.</p>"},
+  {id:12, unit:"II", marks:2, freq:"high", star:false, q:"What is a Social Media Campaign?",
+   a:"<p>A <strong>coordinated, time-bound</strong> marketing effort across social platforms centred on a specific goal (awareness, engagement, sales) with defined creatives, budget, and KPIs.</p>"},
+  {id:13, unit:"II", marks:10, freq:"high", star:true, q:"Explain Blogging and the steps to create a successful blog post.",
+   a:`<h4>Definition</h4><p>Blogging is a long-form content marketing technique where brands publish informative articles on a website to attract <strong>organic traffic</strong>, educate consumers, and build authority.</p>
+     <h4>Why Blogging Matters</h4>
+     <ul><li>Generates SEO traffic through keyword-rich content.</li>
+     <li>Establishes thought leadership.</li>
+     <li>Supports the inbound funnel.</li>
+     <li>5× cheaper per lead than paid ads.</li></ul>
+     <h4>Steps to Create a Successful Blog Post</h4>
+     <ol><li><strong>Keyword Research</strong> — Google Keyword Planner / SEMrush.</li>
+     <li><strong>Audience &amp; Purpose Definition</strong> — Whom are we writing for?</li>
+     <li><strong>Topic &amp; Title Selection</strong> — SEO-friendly titles.</li>
+     <li><strong>Outline Creation</strong> — Intro → H2 subheadings → Conclusion → CTA.</li>
+     <li><strong>Writing the Draft</strong> — Short paragraphs, simple language.</li>
+     <li><strong>On-page SEO</strong> — Meta tags, H1/H2, alt text, internal links.</li>
+     <li><strong>Editing &amp; Proofreading</strong> — Grammar, readability, fact-check.</li>
+     <li><strong>Visuals</strong> — Featured image, infographics, videos.</li>
+     <li><strong>Publishing &amp; Scheduling</strong> — Consistent calendar.</li>
+     <li><strong>Promotion</strong> — Share on social, email, forums.</li>
+     <li><strong>Measurement</strong> — Page-views, bounce, conversions.</li></ol>
+     <h4>Diagram — Blog Post Lifecycle</h4>
+     <pre>Idea → Keyword Research → Outline → Write → Edit → SEO-Optimise
+  → Add Visuals → Publish → Promote → Measure → Iterate</pre>
+     <h4>Conclusion</h4><p>A well-planned blog post is a 24×7 salesperson — it attracts, educates, and converts, delivering compounding ROI over time.</p>`},
+  {id:14, unit:"II", marks:10, freq:"high", star:true, q:"Discuss Content Planning & Writing for social media.",
+   a:`<h4>Definition</h4><p>Content Planning is the structured process of deciding <strong>what content to create, for whom, when, where to publish, and why</strong>.</p>
+     <h4>5 W's Framework</h4>
+     <table><thead><tr><th>W</th><th>Question</th><th>Output</th></tr></thead><tbody>
+     <tr><td>Why</td><td>Business goal?</td><td>Awareness/leads/sales</td></tr>
+     <tr><td>Who</td><td>Target persona?</td><td>Demographics, interests</td></tr>
+     <tr><td>What</td><td>Content type?</td><td>Blog, reel, video, carousel</td></tr>
+     <tr><td>Where</td><td>Platforms?</td><td>FB, Insta, YouTube, site</td></tr>
+     <tr><td>When</td><td>Frequency?</td><td>Content calendar</td></tr>
+     </tbody></table>
+     <h4>Steps in Content Planning</h4>
+     <ol><li>Define SMART objectives.</li><li>Build buyer personas.</li>
+     <li>Audit existing content.</li><li>Keyword &amp; topic research.</li>
+     <li>Map to funnel stages (TOFU–MOFU–BOFU).</li>
+     <li>Design a content calendar.</li>
+     <li>Decide content mix (70% value, 20% engagement, 10% promo).</li>
+     <li>Assign ownership &amp; workflows.</li>
+     <li>Create, review, publish.</li>
+     <li>Measure &amp; refine.</li></ol>
+     <h4>Content Planning Framework</h4>
+     <pre> STRATEGY → CALENDAR → CREATION → PROMOTE → MEASURE
+  (Why/Who)  (When)    (What)    (Where)   (KPIs)</pre>
+     <h4>Writing Best Practices</h4>
+     <ul><li>Hook in the first 2 lines.</li><li>Short sentences (&lt;20 words).</li>
+     <li>One idea per paragraph.</li><li>Use H2/H3 headings and bullets.</li>
+     <li>Always include a CTA.</li></ul>
+     <h4>Conclusion</h4><p>Content planning turns random posting into a strategic engine that moves audiences down the funnel, building trust and conversions.</p>`},
+  {id:15, unit:"II", marks:10, freq:"high", star:true, q:"Compare Facebook, Instagram, LinkedIn, and YouTube as marketing platforms.",
+   a:`<h4>Definition</h4><p>Each social platform serves unique audiences and content formats; marketers must match their objectives to platform strengths.</p>
+     <table><thead><tr><th>Feature</th><th>Facebook</th><th>Instagram</th><th>LinkedIn</th><th>YouTube</th></tr></thead><tbody>
+     <tr><td>Audience</td><td>25–55, mass</td><td>18–34, visual</td><td>Professionals, B2B</td><td>All ages</td></tr>
+     <tr><td>Content</td><td>Text, image, video, live</td><td>Photos, reels, stories</td><td>Articles, jobs</td><td>Long &amp; short video</td></tr>
+     <tr><td>Goal</td><td>Community, ads</td><td>Brand aesthetics</td><td>B2B leads, hiring</td><td>Education, awareness</td></tr>
+     <tr><td>Algorithm</td><td>Interactions</td><td>Reels &amp; engagement</td><td>Professional relevance</td><td>Watch-time</td></tr>
+     <tr><td>Best For</td><td>Lead gen</td><td>D2C brands</td><td>B2B SaaS</td><td>Tutorials</td></tr>
+     <tr><td>Limit</td><td>Low organic reach</td><td>Limited link</td><td>Costly ads</td><td>High production</td></tr>
+     </tbody></table>
+     <h4>Platform-Specific Strategy</h4>
+     <ul><li><strong>Facebook</strong> → Community groups, Marketplace, retargeting.</li>
+     <li><strong>Instagram</strong> → Reels-first, influencer collabs, shoppable posts.</li>
+     <li><strong>LinkedIn</strong> → Thought leadership, employee advocacy.</li>
+     <li><strong>YouTube</strong> → How-to videos, shorts, SEO-optimised titles.</li></ul>
+     <h4>Conclusion</h4><p>There is no "best" platform — the right choice depends on audience, goals, and content capacity. Winning brands use each for its strength.</p>`},
+  {id:16, unit:"II", marks:10, freq:"high", star:true, q:"Explain the Social Media Campaign lifecycle with a diagram.",
+   a:`<h4>Definition</h4><p>A social media campaign is a <strong>focused, time-bound</strong> initiative with a clear goal executed across social platforms with defined creatives, spend, and KPIs.</p>
+     <h4>Phases (Lifecycle)</h4>
+     <ol><li><strong>Goal Setting</strong> — Awareness / leads / sales.</li>
+     <li><strong>Audience Research</strong> — Personas, interests.</li>
+     <li><strong>Platform Selection</strong> — Match audience to platform.</li>
+     <li><strong>Content &amp; Creative Plan</strong> — Formats, hooks, CTAs.</li>
+     <li><strong>Budget &amp; Scheduling</strong> — Organic + paid.</li>
+     <li><strong>Execution</strong> — Publish, run ads, engage.</li>
+     <li><strong>Monitoring</strong> — Daily tracking of KPIs.</li>
+     <li><strong>Optimisation</strong> — A/B test, shift budget.</li>
+     <li><strong>Reporting &amp; Learning</strong> — Final report.</li></ol>
+     <h4>Campaign Lifecycle Diagram</h4>
+     <pre>   PLAN → CREATE → LAUNCH → ENGAGE → MEASURE → OPTIMISE → REPORT
+     ▲                                                       │
+     └───────────────── Learnings feed next campaign ◄───────┘</pre>
+     <h4>Famous Examples</h4>
+     <ul><li><strong>#ShareACoke</strong> — personalised bottles, UGC.</li>
+     <li><strong>#LikeAGirl</strong> — cause-led awareness.</li>
+     <li><strong>Zomato Twitter</strong> — witty micro-content.</li></ul>
+     <h4>Conclusion</h4><p>A social media campaign is successful only when goals, creativity, execution, and analytics work in unison.</p>`},
+
+  // UNIT III
+  {id:17, unit:"III", marks:2, freq:"high", star:false, q:"Define SEO.",
+   a:"<p>Search Engine Optimisation (SEO) is the process of improving a website's visibility on <strong>organic (unpaid) search results</strong> through on-page, off-page, and technical optimisation to drive quality traffic.</p>"},
+  {id:18, unit:"III", marks:2, freq:"high", star:false, q:"What is SEM?",
+   a:"<p>Search Engine Marketing (SEM) is the practice of gaining website traffic through <strong>paid</strong> search engine advertising (e.g., Google Ads) using keyword-targeted pay-per-click campaigns.</p>"},
+  {id:19, unit:"III", marks:2, freq:"high", star:false, q:"Define Mobile Marketing.",
+   a:"<p>Mobile Marketing is the use of mobile devices — via <strong>SMS, MMS, apps, push notifications, mobile web, and location-based ads</strong> — to engage consumers with personalised, on-the-go messages.</p>"},
+  {id:20, unit:"III", marks:2, freq:"high", star:false, q:"What is Video Marketing?",
+   a:"<p>Video Marketing is the use of video content (tutorials, ads, testimonials, reels, live streams) across platforms like YouTube, Instagram, and TikTok to <strong>promote a brand, educate users, and drive conversions</strong>.</p>"},
+  {id:21, unit:"III", marks:2, freq:"high", star:false, q:"Define Marketing Analytics / STP.",
+   a:"<p><strong>Marketing Analytics</strong> is the measurement and analysis of marketing performance data to improve ROI. <strong>STP</strong> = Segmentation → Targeting → Positioning, a three-step framework to identify the right audience and craft a distinctive brand message.</p>"},
+  {id:22, unit:"III", marks:10, freq:"high", star:true, q:"Explain SEO in detail with its limitations.",
+   a:`<h4>Definition</h4><p>SEO is the practice of optimising a website and its content so that it ranks higher on search engine results pages (SERPs) <strong>organically</strong>, attracting relevant, unpaid traffic.</p>
+     <h4>Types / Components</h4>
+     <ol><li><strong>On-Page SEO</strong> — Title tags, meta, H1/H2, keywords, internal links, alt text.</li>
+     <li><strong>Off-Page SEO</strong> — Backlinks, guest blogging, social signals.</li>
+     <li><strong>Technical SEO</strong> — Speed, mobile, HTTPS, sitemap, schema, Core Web Vitals.</li>
+     <li><strong>Local SEO</strong> — Google Business Profile, NAP consistency.</li>
+     <li><strong>Content SEO</strong> — Topic clusters, pillar pages, E-E-A-T.</li></ol>
+     <h4>SEO Process Diagram</h4>
+     <pre> KEYWORD → CONTENT → ON-PAGE → TECHNICAL → OFF-PAGE → MONITOR
+ RESEARCH   CREATE    OPTIMISE   FIXES       BACKLINKS   &amp; REFINE
+     │                                                     │
+     └─────────────── Feedback loop ◄──────────────────────┘</pre>
+     <h4>Limitations of SEO</h4>
+     <ol><li><strong>Slow Results</strong> — Takes 3–6 months to rank.</li>
+     <li><strong>Algorithm Volatility</strong> — Google updates can wipe rankings.</li>
+     <li><strong>High Competition</strong> — Established sites dominate.</li>
+     <li><strong>No Guaranteed Ranking</strong> — No one can promise #1.</li>
+     <li><strong>Resource-Intensive</strong> — Needs writers, devs, link-builders.</li>
+     <li><strong>Constantly Evolving</strong> — SERP features keep shifting.</li>
+     <li><strong>Limited Control</strong> — Google owns the rules.</li>
+     <li><strong>Measurement Challenges</strong> — Revenue attribution is tough.</li>
+     <li><strong>Technical Barriers</strong> — CMS issues can block indexing.</li></ol>
+     <h4>Conclusion</h4><p>SEO remains the cheapest long-term traffic channel, but its slow pace and dependence on Google demand a patient, content-led, continuously updated strategy.</p>`},
+  {id:23, unit:"III", marks:10, freq:"high", star:true, q:"Discuss SEM and how it differs from SEO.",
+   a:`<h4>Definition</h4><p>SEM is a <strong>paid</strong> search marketing method using platforms like Google Ads to bid on keywords and display ads at the top of SERPs for instant visibility.</p>
+     <h4>Components of SEM</h4>
+     <ol><li><strong>Keyword Research</strong> — Match types (broad, phrase, exact).</li>
+     <li><strong>Ad Creation</strong> — Headlines, descriptions, extensions.</li>
+     <li><strong>Bidding Strategy</strong> — Manual CPC, Target CPA, ROAS.</li>
+     <li><strong>Quality Score</strong> — CTR × Relevance × Landing-page experience.</li>
+     <li><strong>Targeting</strong> — Location, device, audience, time.</li>
+     <li><strong>Measurement</strong> — Impressions, CTR, CPC, conversions, ROAS.</li></ol>
+     <h4>SEM Workflow</h4>
+     <pre>KEYWORD → AD COPY → BIDDING → LANDING → TRACKING → OPTIMISE
+RESEARCH   &amp; EXT    (CPC/CPA)  PAGE      (GA/GAds)   (A/B)</pre>
+     <h4>SEO vs SEM — Comparison</h4>
+     <table><thead><tr><th>Basis</th><th>SEO</th><th>SEM</th></tr></thead><tbody>
+     <tr><td>Traffic</td><td>Organic</td><td>Paid</td></tr>
+     <tr><td>Cost</td><td>Free (effort)</td><td>Pay-per-click</td></tr>
+     <tr><td>Time to Results</td><td>3–6 months</td><td>Immediate</td></tr>
+     <tr><td>Longevity</td><td>Long-term</td><td>Stops when budget ends</td></tr>
+     <tr><td>Trust</td><td>Higher</td><td>Lower (marked "Ad")</td></tr>
+     <tr><td>Best Use</td><td>Sustainable growth</td><td>Launches, sales pushes</td></tr>
+     </tbody></table>
+     <h4>Conclusion</h4><p>SEO and SEM are complementary: SEM buys visibility today, SEO earns it tomorrow. Together they maximise SERP real estate and ROI.</p>`},
+  {id:24, unit:"III", marks:10, freq:"high", star:true, q:"Explain Mobile Marketing with types and limitations.",
+   a:`<h4>Definition</h4><p>Mobile Marketing is any promotional activity that reaches a target audience on their <strong>smartphones or tablets</strong> — via SMS, apps, web, location-based, or in-game ads.</p>
+     <h4>Types</h4>
+     <ol><li><strong>SMS / MMS</strong> — Bulk texts, OTP promos.</li>
+     <li><strong>App-based</strong> — In-app ads, rewarded videos.</li>
+     <li><strong>Push Notifications</strong> — Real-time brand alerts.</li>
+     <li><strong>Mobile Web / Responsive</strong> — Banner/interstitial ads.</li>
+     <li><strong>Location-based</strong> — Geo-fencing, beacons.</li>
+     <li><strong>QR Code</strong> — Print-to-digital bridge.</li>
+     <li><strong>Mobile Search Ads</strong> — Google Ads on mobile.</li>
+     <li><strong>In-game Advertising</strong>.</li>
+     <li><strong>Voice Search</strong> — Alexa, Google Assistant.</li>
+     <li><strong>WhatsApp / Chat</strong> — Business API.</li></ol>
+     <h4>Mobile Marketing Flow</h4>
+     <pre>User on Mobile → Targeted Message (SMS/App/Push) → Engagement → Conversion
+                            ▲
+                   Location &amp; behaviour data</pre>
+     <h4>Limitations</h4>
+     <ol><li><strong>Small Screen Size</strong>.</li>
+     <li><strong>Intrusiveness</strong> — Users resent frequent pushes.</li>
+     <li><strong>Privacy &amp; Regulation</strong> — GDPR, DPDP Act, TRAI DND.</li>
+     <li><strong>Device Fragmentation</strong>.</li>
+     <li><strong>Data / Signal Dependency</strong>.</li>
+     <li><strong>Ad Fatigue &amp; Blockers</strong>.</li>
+     <li><strong>Measurement Complexity</strong>.</li>
+     <li><strong>Battery / Data Drain</strong>.</li>
+     <li><strong>Opt-in Requirement</strong>.</li>
+     <li><strong>Security Risks</strong> (phishing SMS).</li></ol>
+     <h4>Conclusion</h4><p>Mobile marketing offers unmatched reach and immediacy, but brands must balance relevance and respect for user privacy to avoid becoming spam.</p>`},
+  {id:25, unit:"III", marks:10, freq:"high", star:true, q:"Explain Marketing Analytics and the STP model with a diagram.",
+   a:`<h4>Definition</h4><p><strong>Marketing Analytics</strong> measures, analyses, and interprets marketing data to evaluate performance and guide decisions. <strong>STP</strong> is a classical framework used to identify <em>whom to serve</em> and <em>how to appear distinct</em>.</p>
+     <h4>Marketing Analytics — Key KPIs</h4>
+     <p>Reach, Impressions, CTR, CPC, CPA, ROAS, LTV, Churn, NPS, Bounce rate, Time-on-page.</p>
+     <h4>Common Tools</h4>
+     <p>Google Analytics 4, Meta Business Suite, HubSpot, SEMrush, Hotjar, Tableau, Power BI.</p>
+     <h4>STP Model Diagram</h4>
+     <pre> ┌────────────┐   ┌────────────┐   ┌────────────┐
+ │SEGMENTATION│ → │ TARGETING  │ → │ POSITIONING│
+ │(divide     │   │(select     │   │(create     │
+ │ market)    │   │ best       │   │ unique     │
+ │            │   │ segment)   │   │ image)     │
+ └────────────┘   └────────────┘   └────────────┘</pre>
+     <h4>Segmentation Bases</h4>
+     <ul><li>Demographic (age, gender, income)</li>
+     <li>Geographic (country, city)</li>
+     <li>Psychographic (lifestyle, values)</li>
+     <li>Behavioural (usage, loyalty)</li></ul>
+     <h4>Targeting Strategies</h4>
+     <p>Undifferentiated (mass), Differentiated (multi-segment), Concentrated (niche), Micro-marketing (1-to-1).</p>
+     <h4>Positioning Approaches</h4>
+     <p>By attribute, benefit, price/quality, use/application, competitor.</p>
+     <h4>Conclusion</h4><p>Marketing analytics powers the STP engine — data reveals segments, analytics chooses targets, and insights shape positioning.</p>`},
+  {id:26, unit:"III", marks:10, freq:"mid", star:false, q:"Differentiate Gamification vs Game-based Learning.",
+   a:`<h4>Definition</h4><p><strong>Gamification</strong> = applying game elements (points, badges, leaderboards) to non-game contexts. <strong>Game-Based Learning (GBL)</strong> = using full-fledged games as the learning vehicle.</p>
+     <table><thead><tr><th>Basis</th><th>Gamification</th><th>Game-Based Learning</th></tr></thead><tbody>
+     <tr><td>What it is</td><td>Game mechanics in a non-game</td><td>Learning through a real game</td></tr>
+     <tr><td>Core</td><td>Points, badges, leaderboards</td><td>Complete game scenarios</td></tr>
+     <tr><td>Purpose</td><td>Motivation / engagement</td><td>Skill / knowledge building</td></tr>
+     <tr><td>Example</td><td>Duolingo streaks, Swiggy coupons</td><td>SimCity in urban planning class</td></tr>
+     <tr><td>Assessment</td><td>Progress metrics</td><td>In-game performance</td></tr>
+     </tbody></table>
+     <h4>In Marketing</h4>
+     <ul><li>Gamification: Nike Run Club badges, Starbucks rewards.</li>
+     <li>GBL: Chipotle Scarecrow, M&amp;M's Eye-Spy.</li></ul>
+     <h4>Conclusion</h4><p>Gamification adds game layers to existing experiences; game-based learning immerses users entirely in a game — marketers pick based on depth of engagement desired.</p>`},
+
+  // UNIT IV
+  {id:27, unit:"IV", marks:2, freq:"high", star:false, q:"Define Online PR.",
+   a:"<p>Online PR is the management of a brand's reputation on the internet through <strong>digital press releases, influencer outreach, blog coverage, review management, and social media engagement</strong>.</p>"},
+  {id:28, unit:"IV", marks:2, freq:"high", star:false, q:"Role of a Brand Reputation Manager.",
+   a:"<p>A Brand Reputation Manager <strong>monitors online mentions</strong>, reviews, and sentiment, proactively shapes positive narratives, and responds to crises to protect and enhance brand image.</p>"},
+  {id:29, unit:"IV", marks:2, freq:"high", star:false, q:"What is Digital Transformation?",
+   a:"<p>Digital Transformation is the integration of digital technologies into <strong>all areas of a business</strong>, fundamentally changing how it operates, delivers value, and competes.</p>"},
+  {id:30, unit:"IV", marks:2, freq:"mid", star:false, q:"Define ROI in digital marketing.",
+   a:"<p>ROI is the ratio of net profit to campaign cost: <strong>ROI = (Gain – Cost) / Cost × 100%</strong>.</p>"},
+  {id:31, unit:"IV", marks:10, freq:"high", star:true, q:"Explain Online PR and the role of a Brand Reputation Manager.",
+   a:`<h4>Definition</h4><p>Online PR uses digital channels — blogs, news portals, influencers, social media, reviews — to build, maintain, and protect a brand's reputation among stakeholders.</p>
+     <h4>Key Activities</h4>
+     <ol><li><strong>Digital Press Releases</strong> — PR Newswire, Business Wire.</li>
+     <li><strong>Influencer &amp; Blogger Outreach</strong>.</li>
+     <li><strong>Guest Articles &amp; Thought Leadership</strong>.</li>
+     <li><strong>Review Management</strong> — Google, Amazon, TripAdvisor.</li>
+     <li><strong>Social Listening</strong> — Brand24, Mention, Meltwater.</li>
+     <li><strong>Crisis Management</strong>.</li>
+     <li><strong>Community Engagement</strong> — Reddit, Quora.</li></ol>
+     <h4>Role of a Brand Reputation Manager</h4>
+     <ol><li><strong>Monitor</strong> — Track mentions 24×7.</li>
+     <li><strong>Analyse</strong> — Sentiment analysis.</li>
+     <li><strong>Respond</strong> — Address complaints within SLAs.</li>
+     <li><strong>Report</strong> — Weekly reputation dashboards.</li>
+     <li><strong>Prevent</strong> — Audit, response playbooks.</li>
+     <li><strong>Advocate</strong> — Encourage happy customer reviews.</li>
+     <li><strong>Crisis Leadership</strong>.</li></ol>
+     <h4>Online PR Cycle</h4>
+     <pre>   MONITOR ─► ANALYSE ─► ENGAGE ─► AMPLIFY ─► MEASURE
+      ▲                                             │
+      └──────── Continuous feedback loop ◄──────────┘</pre>
+     <h4>Conclusion</h4><p>In the digital age, reputation is earned in drops and lost in buckets. Online PR and a skilled Brand Reputation Manager are the guardians of brand trust.</p>`},
+  {id:32, unit:"IV", marks:10, freq:"high", star:true, q:"Discuss Digital Transformation and Leadership in the digital age.",
+   a:`<h4>Definition</h4><p>Digital Transformation is the strategic overhaul of an organisation's processes, culture, and customer experience using <strong>cloud, AI, IoT, and analytics</strong>. Digital Leadership is the capability to drive this change.</p>
+     <h4>Four Pillars</h4>
+     <ol><li><strong>Customer Experience</strong> — Omnichannel, personalisation.</li>
+     <li><strong>Operational Processes</strong> — Automation, cloud ERP.</li>
+     <li><strong>Business Models</strong> — Subscription, platform revenue.</li>
+     <li><strong>People &amp; Culture</strong> — Agile, digital-first.</li></ol>
+     <h4>Diagram</h4>
+     <pre>        ┌──────────── DIGITAL VISION ────────────┐
+        │                                        │
+  CUSTOMER      OPERATIONS    BUSINESS MODEL   PEOPLE
+   (UX, Omni)   (Cloud, AI)   (New revenue)    (Skills,
+                                                Culture)
+        │                                        │
+        └───────── Data + Leadership ────────────┘</pre>
+     <h4>Role of Digital Leadership</h4>
+     <ol><li>Set Vision.</li><li>Champion Change.</li>
+     <li>Invest in Technology.</li><li>Build Digital Culture.</li>
+     <li>Upskill Workforce.</li><li>Data-driven Decisions.</li>
+     <li>Customer-Centric Focus.</li></ol>
+     <h4>Examples</h4>
+     <p>Netflix (DVD → streaming → production), Domino's (pizza co. → tech co.), HDFC Bank (branches → app-first).</p>
+     <h4>Conclusion</h4><p>Digital transformation is not a project but a continuous journey, and digital leaders are the compass ensuring the organisation adapts faster than the market changes.</p>`},
+  {id:33, unit:"IV", marks:10, freq:"mid", star:true, q:"Explain ROI measurement and cost-effectiveness of digital marketing.",
+   a:`<h4>Definition</h4><p>ROI measures profit generated from a campaign relative to its cost. Cost-effectiveness = achieving marketing goals at the lowest possible spend.</p>
+     <h4>ROI Formula</h4>
+     <pre>       (Revenue from Campaign – Cost of Campaign)
+ROI =  ──────────────────────────────────────────  × 100 %
+                    Cost of Campaign</pre>
+     <h4>Key Digital ROI Metrics</h4>
+     <ul><li><strong>CPC</strong> — Cost per Click</li>
+     <li><strong>CPA / CPL</strong> — Cost per Acquisition / Lead</li>
+     <li><strong>ROAS</strong> — Return on Ad Spend = Revenue / Ad Spend</li>
+     <li><strong>CLV / LTV</strong> — Customer Lifetime Value</li>
+     <li><strong>Conversion Rate</strong>, Churn, Payback Period</li></ul>
+     <h4>Why Digital is Cost-Effective</h4>
+     <ol><li>Precise Targeting.</li><li>Pay-per-Result Models.</li>
+     <li>Real-time Optimisation.</li><li>Lower Production Cost.</li>
+     <li>Scalability.</li><li>Automation.</li>
+     <li>Long-Tail Content.</li><li>Retargeting.</li></ol>
+     <h4>ROI Measurement Flow</h4>
+     <pre>Set Goals → Define KPIs → Track → Attribute → Calculate ROI → Optimise</pre>
+     <h4>Conclusion</h4><p>Digital marketing's greatest strength is measurability — every rupee can be tracked to outcome, making it the most cost-effective channel for modern brands.</p>`},
+
+  // UNIT V
+  {id:34, unit:"V", marks:2, freq:"high", star:false, q:"Define Innovators.",
+   a:"<p>Innovators are the <strong>first ~2.5% of consumers</strong> (Rogers' Diffusion Curve) who adopt new products earliest; they are risk-takers, tech-savvy, and influential in shaping trends.</p>"},
+  {id:35, unit:"V", marks:2, freq:"high", star:false, q:"Define Co-creation.",
+   a:"<p>Co-creation is a collaborative approach where brands engage customers, partners, or communities to <strong>jointly design, develop, or improve</strong> products, services, or experiences — turning consumers into co-producers of value.</p>"},
+  {id:36, unit:"V", marks:2, freq:"mid", star:false, q:"What is Digital Revolution?",
+   a:"<p>The Digital Revolution is the shift from <strong>mechanical and analogue technology to digital electronics</strong> (since late 20th century), giving rise to the internet, mobile computing, and data-driven business models.</p>"},
+  {id:37, unit:"V", marks:2, freq:"mid", star:false, q:"What do you mean by Security & Privacy in digital marketing?",
+   a:"<p>Protecting customer data from unauthorised access, breaches, and misuse, and respecting user consent under laws such as <strong>GDPR, CCPA, and India's DPDP Act, 2023</strong>.</p>"},
+  {id:38, unit:"V", marks:10, freq:"high", star:true, q:"Explain Innovation and Rogers' Innovation Adoption Curve.",
+   a:`<h4>Definition</h4><p>Innovation is the creation and adoption of new ideas, products, or processes that deliver value. Rogers' Curve explains how innovations spread across a population over time.</p>
+     <h4>The Five Adopter Categories</h4>
+     <table><thead><tr><th>Category</th><th>%</th><th>Traits</th></tr></thead><tbody>
+     <tr><td><strong>Innovators</strong></td><td>2.5%</td><td>Risk-takers, tech enthusiasts</td></tr>
+     <tr><td><strong>Early Adopters</strong></td><td>13.5%</td><td>Opinion leaders, trend-setters</td></tr>
+     <tr><td><strong>Early Majority</strong></td><td>34%</td><td>Deliberate, practical</td></tr>
+     <tr><td><strong>Late Majority</strong></td><td>34%</td><td>Sceptical, follow the mainstream</td></tr>
+     <tr><td><strong>Laggards</strong></td><td>16%</td><td>Traditional, resistant to change</td></tr>
+     </tbody></table>
+     <h4>Bell Curve</h4>
+     <pre>        %
+        │         ┌────────┐ ┌────────┐
+        │        /│        │ │        │\\
+        │       / │  Early │ │  Late  │ \\
+        │ Early │  │Majority│ │Majority│  \\
+        │ Adopt.│  │  34%   │ │  34%   │  Laggards
+ Innov. │ 13.5% │  │        │ │        │    16%
+  2.5%  │       │  │        │ │        │
+        └────────────────────────────────────► Time</pre>
+     <h4>Marketing Implications</h4>
+     <ul><li>Target innovators and early adopters first with beta launches.</li>
+     <li>Cross the <strong>"chasm"</strong> (Moore) with social proof.</li>
+     <li>Use case studies for early majority.</li>
+     <li>Discounts for late majority.</li>
+     <li>Simplified versions for laggards.</li></ul>
+     <h4>Conclusion</h4><p>Rogers' curve equips marketers to sequence their go-to-market: delight innovators, leverage early adopters as evangelists, and progressively win the mainstream.</p>`},
+  {id:39, unit:"V", marks:10, freq:"mid", star:true, q:"Discuss Security and Privacy issues in digital marketing.",
+   a:`<h4>Definition</h4><p>Security and Privacy concern safeguarding consumer data from theft, misuse, and unauthorised access while ensuring transparent, consent-based data collection.</p>
+     <h4>Key Issues</h4>
+     <ol><li><strong>Data Breaches</strong> (Facebook 2019, BigBasket 2020).</li>
+     <li><strong>Phishing &amp; Social Engineering</strong>.</li>
+     <li><strong>Cookie Tracking</strong> — third-party cookies phasing out.</li>
+     <li><strong>Third-party Data Sharing</strong>.</li>
+     <li><strong>Identity Theft</strong>.</li>
+     <li><strong>Malvertising</strong> — malware via ad networks.</li>
+     <li><strong>Compliance Risks</strong> — GDPR fines up to 4% global turnover.</li>
+     <li><strong>AI &amp; Algorithmic Bias</strong>.</li>
+     <li><strong>Location Data Misuse</strong>.</li>
+     <li><strong>Ad Fraud</strong> — bot clicks.</li></ol>
+     <h4>Regulations</h4>
+     <p>GDPR (EU, 2018), CCPA (California), DPDP Act (India, 2023), IT Act 2000, CAN-SPAM, TRAI DND.</p>
+     <h4>Best Practices</h4>
+     <pre>CONSENT → COLLECT ONLY NEEDED DATA → SECURE STORAGE
+   ▲                                      │
+   └────── TRANSPARENCY &amp; RIGHTS ◄────────┘</pre>
+     <ul><li>Explicit opt-in consent.</li><li>Encryption (HTTPS, at-rest).</li>
+     <li>Role-based access.</li><li>Privacy policy &amp; cookie banner.</li>
+     <li>Penetration testing.</li><li>Employee training.</li></ul>
+     <h4>Conclusion</h4><p>Trust is the new currency of digital marketing. Brands that proactively secure data and honour privacy regulations build long-term loyalty; those that don't face fines and permanent reputation loss.</p>`},
+  {id:40, unit:"V", marks:10, freq:"high", star:true, q:"Explain Co-creation and global trends shaping digital marketing.",
+   a:`<h4>Definition</h4><p>Co-creation is a collaborative process where brands and customers jointly produce value — through ideas, content, design, or feedback.</p>
+     <h4>Types of Co-creation</h4>
+     <ol><li><strong>Product</strong> — Lego Ideas, Nike By You.</li>
+     <li><strong>Content</strong> — UGC, reviews.</li>
+     <li><strong>Service</strong> — Wikipedia, open-source.</li>
+     <li><strong>Experience</strong> — Starbucks "My Idea".</li>
+     <li><strong>Marketing</strong> — Doritos "Crash the Super Bowl".</li></ol>
+     <h4>Co-creation Process</h4>
+     <pre>LISTEN → INVITE → COLLABORATE → CO-CREATE → SHARE → REWARD</pre>
+     <h4>Benefits</h4>
+     <ul><li>Higher customer loyalty.</li>
+     <li>Better product-market fit.</li>
+     <li>Cheaper content and R&amp;D.</li>
+     <li>Viral word-of-mouth.</li></ul>
+     <h4>Global Trends</h4>
+     <ol><li>AI &amp; Generative Content (ChatGPT, Gemini).</li>
+     <li>Short-form Video Dominance (Reels, Shorts).</li>
+     <li>Voice &amp; Visual Search.</li>
+     <li>Influencer / Creator Economy.</li>
+     <li>Cookie-less &amp; First-party Data.</li>
+     <li>Personalisation at Scale.</li>
+     <li>AR / VR / Metaverse.</li>
+     <li>Sustainability &amp; Purpose-led Branding.</li>
+     <li>Chat Commerce (WhatsApp).</li>
+     <li>Ethical AI &amp; Privacy-first Design.</li></ol>
+     <h4>Conclusion</h4><p>Co-creation transforms consumers into partners, and global trends reward brands that are AI-augmented, video-first, privacy-respecting, and purpose-driven.</p>`},
+];
+
+/* ============================================================
+   QUIZ QUESTIONS (MCQ)
+   ============================================================ */
+const QUIZ = [
+  {q:"Which of the following is NOT a form of digital marketing?",
+   opts:["SEO","SEM","Billboard advertising","Email marketing"], ans:2,
+   why:"Billboards are traditional/offline marketing. Digital marketing requires digital channels."},
+  {q:"The 5-A model of the digital consumer journey ends with:",
+   opts:["Act","Appeal","Advocate","Ask"], ans:2,
+   why:"Kotler's 5-A model: Aware → Appeal → Ask → Act → Advocate. Advocacy is the final, most valuable stage."},
+  {q:"Which is a characteristic of Traditional Marketing?",
+   opts:["Instant feedback","Two-way communication","One-way broadcast","Real-time analytics"], ans:2,
+   why:"Traditional marketing broadcasts a message to a mass audience with little direct feedback."},
+  {q:"Which social platform is most suited for B2B marketing?",
+   opts:["Instagram","LinkedIn","Snapchat","TikTok"], ans:1,
+   why:"LinkedIn is the primary professional network — decision-makers, companies, and recruiters."},
+  {q:"Content planning typically uses which mix ratio?",
+   opts:["100% promotional","70% value, 20% engagement, 10% promo","50% promo, 50% engagement","All promo"], ans:1,
+   why:"The 70-20-10 rule keeps audiences engaged rather than overwhelmed by selling."},
+  {q:"SEO results typically take how long to show impact?",
+   opts:["1-2 days","1 week","3-6 months","1 hour"], ans:2,
+   why:"SEO is a long-term strategy — rankings build over 3-6 months of consistent effort."},
+  {q:"Which of these is a LIMITATION of SEO?",
+   opts:["It is free","Results are measurable","Algorithm volatility","It improves credibility"], ans:2,
+   why:"Google algorithm updates (Panda, Penguin, Core) can wipe rankings overnight — a major SEO risk."},
+  {q:"SEM differs from SEO primarily in:",
+   opts:["SEM is organic, SEO is paid","SEM is paid, SEO is organic","Both are paid","Both are organic"], ans:1,
+   why:"SEM = paid search advertising (Google Ads). SEO = organic ranking optimisation."},
+  {q:"Which is NOT a type of mobile marketing?",
+   opts:["SMS","Push notifications","Hoardings","Location-based ads"], ans:2,
+   why:"Hoardings are traditional outdoor media — not a mobile channel."},
+  {q:"STP stands for:",
+   opts:["Sales, Targeting, Promotion","Segmentation, Targeting, Positioning","Strategy, Tactics, Plan","Search, Target, Post"], ans:1,
+   why:"Segmentation → Targeting → Positioning — the classical three-step marketing framework."},
+  {q:"ROI formula in digital marketing is:",
+   opts:["Cost / Revenue","(Gain – Cost) / Cost × 100","Revenue × Cost","Revenue / Impressions"], ans:1,
+   why:"ROI = (Gain − Cost) / Cost × 100% — measures profitability relative to spend."},
+  {q:"Innovators represent what % of consumers in Rogers' curve?",
+   opts:["16%","34%","2.5%","13.5%"], ans:2,
+   why:"Innovators are the earliest 2.5% — risk-takers who adopt before social proof exists."},
+  {q:"Co-creation means:",
+   opts:["Copying competitors","Customers co-producing value with the brand","Outsourcing to agencies","AI-generated content"], ans:1,
+   why:"Co-creation turns consumers into collaborators — Lego Ideas, Nike By You, UGC campaigns."},
+  {q:"Which law protects Indian consumer data?",
+   opts:["GDPR","CCPA","DPDP Act, 2023","CAN-SPAM"], ans:2,
+   why:"The Digital Personal Data Protection Act 2023 is India's equivalent of GDPR."},
+  {q:"A Brand Reputation Manager primarily handles:",
+   opts:["Paid ads","Online mentions, reviews, and sentiment","Product design","HR recruitment"], ans:1,
+   why:"Their core job is monitoring and shaping what is said about the brand online 24×7."},
+  {q:"Which KPI measures Return on Ad Spend?",
+   opts:["CPC","CTR","ROAS","CPM"], ans:2,
+   why:"ROAS = Revenue / Ad Spend. Directly shows revenue generated per rupee of ad spend."},
+  {q:"Which is an example of UGC (user-generated content)?",
+   opts:["A TV commercial","A customer's Instagram review of a product","A brand's official press release","A Google ad"], ans:1,
+   why:"UGC is content created by customers themselves — reviews, unboxings, hashtag posts."},
+  {q:"The 'chasm' in innovation adoption refers to the gap between:",
+   opts:["Innovators and early adopters","Early adopters and early majority","Laggards and late majority","Early majority and late majority"], ans:1,
+   why:"Geoffrey Moore's chasm — crossing from tech enthusiasts (early adopters) to the pragmatic early majority is the hardest jump."},
+  {q:"Gamification uses:",
+   opts:["Full games as learning tools","Game elements in non-game contexts","Only board games","Only video games"], ans:1,
+   why:"Points, badges, leaderboards applied to apps/products (Duolingo streaks, Starbucks rewards)."},
+  {q:"Which of these is a Global trend in digital marketing?",
+   opts:["Decline of mobile","Rise of Generative AI content","End of personalisation","Return to print"], ans:1,
+   why:"Generative AI (ChatGPT, Gemini, Sora) is reshaping content production, personalisation, and ad creation."}
+];
+
+/* ============================================================
+   MOCK EXAM PAPERS
+   ============================================================ */
+const PAPERS = {
+  1: {
+    title: "Predicted Paper 1",
+    A: [
+      "Define Digital Marketing.","What is Inbound Marketing?","Define Blogging.",
+      "What is Content Planning?","Define SEO.","What is Video Marketing?",
+      "Define Online PR.","What is Digital Transformation?","Define Innovators.",
+      "What is Co-creation?"
+    ],
+    B: [
+      "Differentiate Traditional Marketing and Digital Marketing.",
+      "Explain Blogging and the steps to create a successful blog post.",
+      "Discuss SEO in detail and its limitations.",
+      "Explain the role of a Brand Reputation Manager in Online PR.",
+      "Explain Rogers' Innovation Adoption Curve with a diagram."
+    ],
+    C: [
+      ["Explain the Digital Consumer Journey with a diagram.","Discuss the trends driving the shift from traditional to digital marketing."],
+      ["Compare Facebook, Instagram, LinkedIn, and YouTube as marketing platforms.","Explain the Social Media Campaign lifecycle with a diagram."],
+      ["Explain Mobile Marketing with its types and limitations.","Discuss Marketing Analytics and the STP model with a diagram."],
+      ["Discuss Digital Transformation and the role of Digital Leadership.","Explain ROI and cost-effectiveness of digital marketing."],
+      ["Discuss Security &amp; Privacy issues in digital marketing.","Explain Co-creation and global trends shaping digital marketing."]
+    ]
+  },
+  2: {
+    title: "Predicted Paper 2",
+    A: [
+      "Define Digital Consumer.","What is the Digital Marketing Landscape?","Define Social Media Strategy.",
+      "What is a Social Media Campaign?","Define SEM.","Define Mobile Marketing.",
+      "Role of a Brand Reputation Manager (one line).","Define ROI.",
+      "What is Digital Revolution?","Define Security &amp; Privacy in digital marketing."
+    ],
+    B: [
+      "Explain the Digital Consumer Journey with a diagram.",
+      "Discuss Content Planning and Writing for social media.",
+      "Explain SEM and how it differs from SEO.",
+      "Discuss Digital Transformation and Digital Leadership.",
+      "Explain Co-creation with examples."
+    ],
+    C: [
+      ["Explain marketing strategies for the digital world.","Differentiate traditional marketing and digital marketing."],
+      ["Explain blogging and steps to create a successful blog post.","Compare major social media platforms (FB, Insta, LinkedIn, YouTube)."],
+      ["Explain SEO in detail with its limitations.","Explain Mobile Marketing with its types and limitations."],
+      ["Explain Online PR and the role of a Brand Reputation Manager.","Explain ROI and cost-effectiveness of digital marketing."],
+      ["Explain Rogers' Innovation Adoption Curve with a diagram.","Discuss Security &amp; Privacy issues in digital marketing."]
+    ]
+  },
+  3: {
+    title: "Predicted Paper 3",
+    A: [
+      "Define Digital Marketing.","Define Digital Consumer.","Define Blogging.",
+      "Define Social Media Strategy.","Define SEO.","Define Marketing Analytics.",
+      "Define Online PR.","What is Digital Transformation?","Define Co-creation.","Define Innovators."
+    ],
+    B: [
+      "Discuss the trends driving the shift from traditional to digital marketing.",
+      "Explain the Social Media Campaign lifecycle with a diagram.",
+      "Discuss Marketing Analytics and the STP model with a diagram.",
+      "Explain Online PR and Brand Reputation Management.",
+      "Discuss global trends shaping digital marketing."
+    ],
+    C: [
+      ["Explain the Digital Consumer Journey with a diagram.","Differentiate traditional and digital marketing."],
+      ["Discuss Content Planning &amp; Writing with a framework.","Explain Social Media Campaign lifecycle with examples."],
+      ["Explain SEO in detail with its limitations.","Differentiate Gamification vs Game-based Learning."],
+      ["Discuss Digital Transformation &amp; Leadership.","Explain ROI &amp; cost-effectiveness of digital marketing."],
+      ["Explain Rogers' Innovation Adoption Curve.","Explain Co-creation and global digital marketing trends."]
+    ]
+  }
+};
+
+/* ============================================================
+   DO-OR-DIE TOPICS + PLANS
+   ============================================================ */
+const DODO = [
+  "Traditional vs Digital Marketing","Digital Consumer Journey",
+  "Trends driving the digital shift","Blogging — steps to create a post",
+  "Content Planning — 5W's framework","Social Media Campaign Lifecycle",
+  "FB vs Insta vs LinkedIn vs YouTube","SEO + limitations",
+  "SEM vs SEO","Mobile Marketing types + limitations",
+  "Marketing Analytics + STP model","Online PR + Brand Reputation",
+  "Digital Transformation + Leadership","ROI / cost-effectiveness + formula",
+  "Rogers' Innovation Adoption Curve"
+];
+
+const PLAN_2H = [
+  {t:"0:00 – 0:20", h:"Top-15 Do-or-Die topics", s:"Skim the topic list, recall keywords aloud"},
+  {t:"0:20 – 0:50", h:"Section A definitions", s:"Re-read all 2-mark definitions, read them aloud"},
+  {t:"0:50 – 1:30", h:"Diagrams (6 key ones)", s:"Consumer Journey, STP, Rogers' Curve, SEO flow, Campaign lifecycle, Online PR cycle"},
+  {t:"1:30 – 2:00", h:"One timed long-answer", s:"Pick any ⭐ question, write a full 10-mark answer under a 15-min timer"}
+];
+const PLAN_4H = [
+  {t:"0:00 – 0:30", h:"Skim all 40 questions", s:"Open Notes view, scan titles, spot weak areas"},
+  {t:"0:30 – 1:00", h:"Definitions + comparison tables", s:"Section A + SEO vs SEM + Traditional vs Digital + Gamification vs GBL"},
+  {t:"1:00 – 2:00", h:"Re-draw 6 diagrams", s:"Practice drawing each one until under 60 seconds"},
+  {t:"2:00 – 2:45", h:"Unit III + Unit IV deep dive", s:"Highest-scoring units — SEO, SEM, Mobile, Analytics, PR, Transformation, ROI"},
+  {t:"2:45 – 3:30", h:"Unit II + Unit I revision", s:"Blogging, Content, Campaigns, Consumer Journey, Traditional vs Digital"},
+  {t:"3:30 – 4:00", h:"Unit V skim + one full answer", s:"Innovators, Co-creation, Privacy, then write one timed answer"}
+];
+
+/* ============================================================
+   STORAGE (localStorage wrappers)
+   ============================================================ */
+const KEY = "dsmmLab.v1";
+let state = {
+  studied: {}, planDone: {}, dodoDone: {}, flashIndex: 0,
+  cardOrder: null, quizDone:false, quizScore:0
+};
+function loadState(){
+  try{
+    const s = localStorage.getItem(KEY);
+    if(s){ state = Object.assign(state, JSON.parse(s)); }
+  }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function go(v){
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  document.getElementById("view-"+v).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(v==="home") renderStats();
+  if(v==="cards") renderFlash();
+  if(v==="quiz") renderQuiz();
+  if(v==="diagrams") renderDiagrams();
+  if(v==="plan") renderPlan();
+}
+document.getElementById("nav").addEventListener("click", e=>{
+  if(e.target.tagName==="BUTTON") go(e.target.dataset.view);
+});
+
+/* ============================================================
+   HOME · STATS
+   ============================================================ */
+function renderStats(){
+  const total = QUESTIONS.length;
+  const done = Object.keys(state.studied).filter(k=>state.studied[k]).length;
+  const dodoDone = Object.keys(state.dodoDone).filter(k=>state.dodoDone[k]).length;
+  const pct = Math.round(done/total*100);
+  const grid = document.getElementById("statsGrid");
+  grid.innerHTML = `
+    <div class="stat-card">
+      <div class="label">Questions Studied</div>
+      <div class="value">${done}<em>/${total}</em></div>
+      <div class="progress-bar"><span style="width:${pct}%"></span></div>
+      <div class="sub">${pct}% complete</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Do-or-Die</div>
+      <div class="value">${dodoDone}<em>/15</em></div>
+      <div class="progress-bar"><span style="width:${(dodoDone/15)*100}%"></span></div>
+      <div class="sub">Top priority topics</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Last Quiz Score</div>
+      <div class="value">${state.quizDone ? state.quizScore+'<em>/20</em>' : '—'}</div>
+      <div class="sub">${state.quizDone ? Math.round(state.quizScore/20*100)+'% on last attempt' : 'Not attempted yet'}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Flashcard Position</div>
+      <div class="value">${state.flashIndex+1}<em>/24</em></div>
+      <div class="sub">Resume where you left off</div>
+    </div>`;
+}
+
+/* ============================================================
+   NOTES VIEW
+   ============================================================ */
+let noteFilter = { unit:"all", freq:null, search:"" };
+
+function renderNotes(){
+  const list = document.getElementById("qList");
+  const s = noteFilter.search.toLowerCase();
+  const filtered = QUESTIONS.filter(q=>{
+    if(noteFilter.unit!=="all" && q.unit!==noteFilter.unit) return false;
+    if(noteFilter.freq==="high" && q.freq!=="high") return false;
+    if(noteFilter.freq==="star" && !q.star) return false;
+    if(s && !(q.q.toLowerCase().includes(s) || q.a.toLowerCase().includes(s))) return false;
+    return true;
+  });
+  if(!filtered.length){
+    list.innerHTML = `<div style="text-align:center; padding:60px 20px; color:var(--muted); font-family:var(--serif); font-style:italic;">No questions match your filters.</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(q=>`
+    <article class="q-card ${state.studied[q.id]?'studied':''}" data-id="${q.id}">
+      <div class="q-head" onclick="toggleQ(${q.id})">
+        <div style="flex:1; min-width:0;">
+          <div class="q-meta">
+            <span class="tag tag-unit">Unit ${q.unit}</span>
+            <span class="tag tag-marks">${q.marks}M</span>
+            ${q.freq==="high"?'<span class="tag tag-high">HIGH FREQ</span>':''}
+            ${q.freq==="mid"?'<span class="tag tag-mid">MED FREQ</span>':''}
+            ${q.star?'<span class="tag tag-star">⭐ MUST-DO</span>':''}
+          </div>
+          <h3 class="q-title">Q${q.id}. ${q.q}</h3>
+        </div>
+        <button class="q-toggle" aria-label="Expand">▾</button>
+      </div>
+      <div class="q-body">${q.a}
+        <div class="q-actions">
+          <button class="btn-ghost studied-btn ${state.studied[q.id]?'done':''}" onclick="event.stopPropagation(); toggleStudied(${q.id}, this)">
+            ${state.studied[q.id]?'✓ Studied':'Mark as Studied'}
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function toggleQ(id){
+  const card = document.querySelector(`.q-card[data-id="${id}"]`);
+  card.classList.toggle("open");
+}
+function toggleStudied(id, btn){
+  state.studied[id] = !state.studied[id];
+  saveState();
+  const card = document.querySelector(`.q-card[data-id="${id}"]`);
+  card.classList.toggle("studied", !!state.studied[id]);
+  btn.classList.toggle("done", !!state.studied[id]);
+  btn.textContent = state.studied[id] ? "✓ Studied" : "Mark as Studied";
+  toast(state.studied[id] ? "Marked as studied ✓" : "Removed from studied");
+}
+
+document.getElementById("search").addEventListener("input", e=>{
+  noteFilter.search = e.target.value; renderNotes();
+});
+document.getElementById("unitChips").addEventListener("click", e=>{
+  if(e.target.tagName!=="BUTTON") return;
+  document.querySelectorAll("#unitChips .chip").forEach(c=>c.classList.remove("active"));
+  e.target.classList.add("active");
+  noteFilter.unit = e.target.dataset.unit;
+  renderNotes();
+});
+document.querySelectorAll(".chips .chip[data-freq]").forEach(c=>{
+  c.addEventListener("click", ()=>{
+    const same = noteFilter.freq === c.dataset.freq;
+    document.querySelectorAll(".chips .chip[data-freq]").forEach(x=>x.classList.remove("active"));
+    if(same){ noteFilter.freq = null; }
+    else { c.classList.add("active"); noteFilter.freq = c.dataset.freq; }
+    renderNotes();
+  });
+});
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+const FLASH = QUESTIONS.filter(q=>q.marks===2);
+function renderFlash(){
+  if(!state.cardOrder || state.cardOrder.length!==FLASH.length){
+    state.cardOrder = FLASH.map((_,i)=>i);
+  }
+  if(state.flashIndex>=FLASH.length) state.flashIndex=0;
+  const idx = state.cardOrder[state.flashIndex];
+  const card = FLASH[idx];
+  const fc = document.getElementById("flashcard");
+  fc.classList.remove("flipped");
+  document.getElementById("flashQ").innerHTML = card.q;
+  document.getElementById("flashA").innerHTML = card.a;
+  document.getElementById("flashProgress").textContent =
+    `CARD ${state.flashIndex+1} OF ${FLASH.length} · UNIT ${card.unit}`;
+  saveState();
+}
+function flashNext(){
+  state.flashIndex = (state.flashIndex+1) % FLASH.length;
+  renderFlash();
+}
+function flashPrev(){
+  state.flashIndex = (state.flashIndex-1+FLASH.length) % FLASH.length;
+  renderFlash();
+}
+function flashShuffle(){
+  state.cardOrder = FLASH.map((_,i)=>i).sort(()=>Math.random()-.5);
+  state.flashIndex = 0;
+  renderFlash();
+  toast("Shuffled ✨");
+}
+// keyboard nav for flashcards
+document.addEventListener("keydown", e=>{
+  if(!document.getElementById("view-cards").classList.contains("active")) return;
+  if(e.key==="ArrowRight") flashNext();
+  if(e.key==="ArrowLeft") flashPrev();
+  if(e.key===" " || e.key==="Enter"){
+    e.preventDefault();
+    document.getElementById("flashcard").classList.toggle("flipped");
+  }
+});
+
+/* ============================================================
+   QUIZ (shuffle 15 of 20)
+   ============================================================ */
+let quizState = null;
+
+function renderQuiz(){
+  // shuffle 15 questions
+  quizState = {
+    questions: QUIZ.slice().sort(()=>Math.random()-.5).slice(0,15),
+    current: 0, score: 0, answered: []
+  };
+  document.getElementById("quizStage").innerHTML = `
+    <div class="quiz-header">
+      <div class="quiz-progress" id="quizProg">Q 1 / 15</div>
+      <div class="quiz-score" id="quizScore">Score: 0</div>
+    </div>
+    <div id="quizBody"></div>`;
+  renderQuizQ();
+}
+
+function renderQuizQ(){
+  if(quizState.current >= quizState.questions.length){
+    finishQuiz();
+    return;
+  }
+  const q = quizState.questions[quizState.current];
+  document.getElementById("quizProg").textContent = `Q ${quizState.current+1} / ${quizState.questions.length}`;
+  document.getElementById("quizScore").textContent = `Score: ${quizState.score}`;
+  const letters = ["A","B","C","D"];
+  document.getElementById("quizBody").innerHTML = `
+    <div class="quiz-q">
+      <div class="q-num">Question ${quizState.current+1}</div>
+      <h3>${q.q}</h3>
+      <div class="quiz-options">
+        ${q.opts.map((o,i)=>`
+          <button class="quiz-opt" data-i="${i}" onclick="answerQuiz(${i})">
+            <span class="letter">${letters[i]}</span>
+            <span>${o}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="quiz-explain" id="explain"><strong>Why:</strong> ${q.why}</div>
+      <div style="margin-top:18px; display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuiz()">
+          ${quizState.current === quizState.questions.length-1 ? "See Results →" : "Next Question →"}
+        </button>
+      </div>
+    </div>`;
+}
+
+function answerQuiz(i){
+  const q = quizState.questions[quizState.current];
+  const btns = document.querySelectorAll(".quiz-opt");
+  btns.forEach(b=>b.disabled = true);
+  btns[q.ans].classList.add("correct");
+  if(i !== q.ans){
+    btns[i].classList.add("wrong");
+  } else {
+    quizState.score++;
+  }
+  document.getElementById("quizScore").textContent = `Score: ${quizState.score}`;
+  document.getElementById("explain").classList.add("show");
+  document.getElementById("nextQuizBtn").style.display = "inline-block";
+}
+
+function nextQuiz(){
+  quizState.current++;
+  renderQuizQ();
+}
+
+function finishQuiz(){
+  const pct = Math.round(quizState.score / quizState.questions.length * 100);
+  state.quizDone = true;
+  state.quizScore = quizState.score;
+  saveState();
+  let grade = "Keep practising!", color = "var(--rust)";
+  if(pct>=80){ grade="Excellent — exam-ready!"; color="var(--success)"; }
+  else if(pct>=60){ grade="Good — revise weak areas."; color="var(--gold)"; }
+  else if(pct>=40){ grade="Fair — more revision needed."; color="var(--rust)"; }
+  document.getElementById("quizStage").innerHTML = `
+    <div class="quiz-result">
+      <div class="q-num" style="font-family:var(--mono); font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Quiz Complete</div>
+      <div class="score-big">${quizState.score}<em>/${quizState.questions.length}</em></div>
+      <div class="score-big" style="font-size:2rem; margin-top:-10px;">
+        <span class="pct">${pct}%</span>
+      </div>
+      <div class="grade" style="color:${color};">${grade}</div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="renderQuiz()">Try Another Set</button>
+        <button class="btn btn-secondary" onclick="go('notes')">Review Notes</button>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   MOCK EXAM
+   ============================================================ */
+let examState = { timer:null, remaining:0, paper:null, done:{} };
+
+function startExam(n){
+  document.getElementById("examIntro").style.display="none";
+  document.getElementById("examArea").classList.add("active");
+  examState.paper = n;
+  examState.done = {};
+  examState.remaining = 3*60*60; // 3 hours
+  const p = PAPERS[n];
+  document.getElementById("examTitle").textContent = p.title;
+  let html = `
+    <div class="exam-section">
+      <h4>Section A — Attempt all questions (2 × 10 = 20)</h4>
+      <div class="note">Short definitions, 1–2 lines each.</div>
+      ${p.A.map((q,i)=>`<div class="exam-q" data-k="A${i}" onclick="toggleExamQ(this)"><span class="mark">✓</span><span class="letter">${String.fromCharCode(97+i)}.</span><span>${q}</span></div>`).join("")}
+    </div>
+    <div class="exam-section">
+      <h4>Section B — Attempt any three (10 × 3 = 30)</h4>
+      <div class="note">Long answers with diagrams where applicable.</div>
+      ${p.B.map((q,i)=>`<div class="exam-q" data-k="B${i}" onclick="toggleExamQ(this)"><span class="mark">✓</span><span class="letter">${String.fromCharCode(97+i)}.</span><span>${q}</span></div>`).join("")}
+    </div>
+    <div class="exam-section">
+      <h4>Section C — Attempt all (internal choice) (10 × 5 = 50)</h4>
+      <div class="note">Each question has an OR alternative. Pick one.</div>
+      ${p.C.map((pair,i)=>`
+        <div style="margin:14px 0 10px; font-family:var(--serif); font-weight:600;">Q${i+3}.</div>
+        <div class="exam-q" data-k="C${i}a" onclick="toggleExamQ(this)"><span class="mark">✓</span><span class="letter">(a)</span><span>${pair[0]}</span></div>
+        <div style="text-align:center; font-family:var(--display); font-style:italic; color:var(--muted); margin:4px 0;">— or —</div>
+        <div class="exam-q" data-k="C${i}b" onclick="toggleExamQ(this)"><span class="mark">✓</span><span class="letter">(b)</span><span>${pair[1]}</span></div>
+      `).join("")}
+    </div>`;
+  document.getElementById("examBody").innerHTML = html;
+  startTimer();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function toggleExamQ(el){
+  el.classList.toggle("done");
+  examState.done[el.dataset.k] = el.classList.contains("done");
+}
+
+function startTimer(){
+  clearInterval(examState.timer);
+  examState.timer = setInterval(()=>{
+    examState.remaining--;
+    if(examState.remaining<=0){
+      clearInterval(examState.timer);
+      endExam();
+      return;
+    }
+    const h = Math.floor(examState.remaining/3600);
+    const m = Math.floor((examState.remaining%3600)/60);
+    const s = examState.remaining%60;
+    const el = document.getElementById("timer");
+    el.textContent = `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    if(examState.remaining<=15*60) el.classList.add("warn");
+  }, 1000);
+}
+
+function endExam(){
+  clearInterval(examState.timer);
+  const total = document.querySelectorAll("#examBody .exam-q").length;
+  const done = Object.values(examState.done).filter(Boolean).length;
+  toast(`Exam ended · ${done}/${total} questions attempted`);
+}
+
+function backToIntro(){
+  clearInterval(examState.timer);
+  document.getElementById("examArea").classList.remove("active");
+  document.getElementById("examIntro").style.display="block";
+  document.getElementById("timer").classList.remove("warn");
+}
+
+/* ============================================================
+   DIAGRAMS (inline SVG)
+   ============================================================ */
+const DIAGRAMS = [
+  {
+    title:"Digital Consumer Journey",
+    sub:"Kotler's 5-A model — Aware → Appeal → Ask → Act → Advocate",
+    svg:`<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#7a1f2b"/>
+          <stop offset="1" stop-color="#c9a34a"/>
+        </linearGradient>
+      </defs>
+      <g font-family="Inter, sans-serif" font-weight="600" font-size="11" text-anchor="middle" fill="#1a1410">
+        <polygon points="20,40 380,40 330,80 70,80" fill="url(#g1)" opacity=".9"/>
+        <text x="200" y="65" fill="#fff">AWARE</text>
+        <polygon points="70,90 330,90 290,130 110,130" fill="url(#g1)" opacity=".78"/>
+        <text x="200" y="115" fill="#fff">APPEAL</text>
+        <polygon points="110,140 290,140 260,180 140,180" fill="url(#g1)" opacity=".66"/>
+        <text x="200" y="165" fill="#fff">ASK</text>
+        <polygon points="140,190 260,190 235,220 165,220" fill="url(#g1)" opacity=".55"/>
+        <text x="200" y="210" fill="#fff">ACT</text>
+        <text x="200" y="238" fill="#7a1f2b" font-style="italic">↓ Advocate (UGC, reviews, referrals)</text>
+      </g>
+    </svg>`
+  },
+  {
+    title:"STP Model",
+    sub:"Segmentation → Targeting → Positioning",
+    svg:`<svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="Inter, sans-serif" font-weight="700" font-size="11" text-anchor="middle">
+        <rect x="20" y="50" width="100" height="80" rx="10" fill="#1a1410"/>
+        <text x="70" y="85" fill="#c9a34a">SEGMENT-</text>
+        <text x="70" y="100" fill="#c9a34a">ATION</text>
+        <text x="70" y="120" fill="#f6efe3" font-weight="400" font-size="9">divide market</text>
+        <path d="M120 90 L150 90" stroke="#7a1f2b" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="150" y="50" width="100" height="80" rx="10" fill="#7a1f2b"/>
+        <text x="200" y="90" fill="#fff">TARGETING</text>
+        <text x="200" y="110" fill="#f6efe3" font-weight="400" font-size="9">select best</text>
+        <path d="M250 90 L280 90" stroke="#7a1f2b" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="280" y="50" width="100" height="80" rx="10" fill="#c9a34a"/>
+        <text x="330" y="85" fill="#1a1410">POSITION-</text>
+        <text x="330" y="100" fill="#1a1410">ING</text>
+        <text x="330" y="120" fill="#1a1410" font-weight="400" font-size="9">unique image</text>
+        <text x="200" y="30" fill="#1a1410" font-family="'Instrument Serif', serif" font-size="16" font-weight="400" font-style="italic">Who · Where · How</text>
+        <text x="200" y="160" fill="#6b5e4f" font-family="'Instrument Serif', serif" font-size="11" font-style="italic">Classical Kotler framework</text>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#7a1f2b"/>
+          </marker>
+        </defs>
+      </g>
+    </svg>`
+  },
+  {
+    title:"SEO Process",
+    sub:"Keyword → Content → On-page → Technical → Off-page → Monitor",
+    svg:`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="Inter, sans-serif" font-weight="600" font-size="9" text-anchor="middle">
+        ${['Keyword','Content','On-page','Technical','Off-page','Monitor'].map((t,i)=>{
+          const x = 30 + i*62;
+          return `<circle cx="${x}" cy="80" r="24" fill="#fbf6ec" stroke="#1a1410" stroke-width="2"/><text x="${x}" y="83" fill="#1a1410">${t}</text>` + (i<5?`<path d="M${x+24} 80 L${x+38} 80" stroke="#7a1f2b" stroke-width="2" marker-end="url(#arr2)"/>`:"");
+        }).join("")}
+        <path d="M370 100 Q 380 140 30 140 Q 25 140 30 100" fill="none" stroke="#c9a34a" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="200" y="170" fill="#6b5e4f" font-family="'Instrument Serif', serif" font-size="12" font-style="italic">continuous feedback &amp; refinement loop</text>
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#7a1f2b"/>
+          </marker>
+        </defs>
+      </g>
+    </svg>`
+  },
+  {
+    title:"Social Media Campaign Lifecycle",
+    sub:"Plan → Create → Launch → Engage → Measure → Optimise → Report",
+    svg:`<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="Inter, sans-serif" font-weight="600" font-size="10" text-anchor="middle">
+        ${['Plan','Create','Launch','Engage','Measure','Optimise','Report'].map((t,i)=>{
+          const ang = (i/7)*2*Math.PI - Math.PI/2;
+          const cx = 200 + Math.cos(ang)*80;
+          const cy = 120 + Math.sin(ang)*80;
+          return `<circle cx="${cx}" cy="${cy}" r="22" fill="#7a1f2b"/><text x="${cx}" y="${cy+3}" fill="#fff">${t}</text>`;
+        }).join("")}
+        <circle cx="200" cy="120" r="30" fill="#c9a34a"/>
+        <text x="200" y="118" fill="#1a1410" font-family="'Instrument Serif', serif" font-size="11" font-style="italic">SOCIAL</text>
+        <text x="200" y="131" fill="#1a1410" font-family="'Instrument Serif', serif" font-size="11" font-style="italic">CAMPAIGN</text>
+        <text x="200" y="220" fill="#6b5e4f" font-family="'Instrument Serif', serif" font-size="12" font-style="italic">learnings feed next campaign</text>
+      </g>
+    </svg>`
+  },
+  {
+    title:"Rogers' Innovation Adoption Curve",
+    sub:"Innovators 2.5% · Early Adopters 13.5% · Early Majority 34% · Late Majority 34% · Laggards 16%",
+    svg:`<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="Inter, sans-serif" font-size="9" text-anchor="middle">
+        <path d="M20 180 Q 80 170 100 150 Q 130 90 200 60 Q 270 90 300 150 Q 320 170 380 180 Z" fill="#7a1f2b" opacity=".15" stroke="#7a1f2b" stroke-width="2"/>
+        <line x1="55" y1="180" x2="55" y2="175" stroke="#1a1410" stroke-width="1.5"/>
+        <line x1="115" y1="180" x2="115" y2="155" stroke="#1a1410" stroke-width="1.5"/>
+        <line x1="200" y1="180" x2="200" y2="60" stroke="#1a1410" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <line x1="280" y1="180" x2="280" y2="155" stroke="#1a1410" stroke-width="1.5"/>
+        <line x1="340" y1="180" x2="340" y2="175" stroke="#1a1410" stroke-width="1.5"/>
+        <line x1="20" y1="180" x2="380" y2="180" stroke="#1a1410" stroke-width="2"/>
+        <g font-weight="600" fill="#1a1410">
+          <text x="40" y="200">Innov.</text><text x="40" y="212" fill="#7a1f2b">2.5%</text>
+          <text x="85" y="200">Early</text><text x="85" y="212" fill="#7a1f2b">13.5%</text>
+          <text x="160" y="200">Early Maj.</text><text x="160" y="212" fill="#7a1f2b">34%</text>
+          <text x="240" y="200">Late Maj.</text><text x="240" y="212" fill="#7a1f2b">34%</text>
+          <text x="320" y="200">Laggards</text><text x="320" y="212" fill="#7a1f2b">16%</text>
+        </g>
+        <text x="200" y="30" fill="#1a1410" font-family="'Instrument Serif', serif" font-size="14" font-style="italic">Adoption over time</text>
+      </g>
+    </svg>`
+  },
+  {
+    title:"Online PR Cycle",
+    sub:"Monitor → Analyse → Engage → Amplify → Measure (looping)",
+    svg:`<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="Inter, sans-serif" font-weight="600" font-size="10" text-anchor="middle">
+        ${['Monitor','Analyse','Engage','Amplify','Measure'].map((t,i)=>{
+          const ang = (i/5)*2*Math.PI - Math.PI/2;
+          const cx = 200 + Math.cos(ang)*70;
+          const cy = 110 + Math.sin(ang)*70;
+          return `<circle cx="${cx}" cy="${cy}" r="24" fill="#1a1410"/><text x="${cx}" y="${cy+3}" fill="#c9a34a">${t}</text>`;
+        }).join("")}
+        <circle cx="200" cy="110" r="18" fill="#c9a34a"/>
+        <text x="200" y="108" fill="#1a1410" font-family="'Instrument Serif', serif" font-size="10" font-style="italic">BRAND</text>
+        <text x="200" y="120" fill="#1a1410" font-family="'Instrument Serif', serif" font-size="10" font-style="italic">TRUST</text>
+        <circle cx="200" cy="110" r="92" fill="none" stroke="#7a1f2b" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <text x="200" y="205" fill="#6b5e4f" font-family="'Instrument Serif', serif" font-size="12" font-style="italic">continuous reputation loop</text>
+      </g>
+    </svg>`
+  }
+];
+function renderDiagrams(){
+  const grid = document.getElementById("diagramsGrid");
+  grid.innerHTML = DIAGRAMS.map(d=>`
+    <div class="diagram-card">
+      <h4>${d.title}</h4>
+      ${d.svg}
+      <p>${d.sub}</p>
+    </div>
+  `).join("");
+}
+
+/* ============================================================
+   REVISION PLAN
+   ============================================================ */
+let currentPlan = "2h";
+function switchPlan(p){
+  currentPlan = p;
+  document.querySelectorAll(".plan-tabs button").forEach(b=>b.classList.toggle("active", b.dataset.plan===p));
+  renderPlan();
+}
+function renderPlan(){
+  const list = currentPlan==="2h" ? PLAN_2H : PLAN_4H;
+  const container = document.getElementById("planList");
+  container.innerHTML = list.map((step,i)=>{
+    const key = `${currentPlan}-${i}`;
+    const done = state.planDone[key];
+    return `
+      <div class="plan-step ${done?'done':''}" onclick="togglePlanStep('${key}')">
+        <div class="plan-check">✓</div>
+        <div class="plan-time">${step.t}</div>
+        <div class="step-body"><strong>${step.h}</strong><span>${step.s}</span></div>
+      </div>`;
+  }).join("");
+
+  // Do-or-Die
+  const dodo = document.getElementById("dodoList");
+  dodo.innerHTML = DODO.map((t,i)=>`
+    <div class="dodo-item ${state.dodoDone[i]?'done':''}" onclick="toggleDodo(${i})">
+      <div class="dodo-num">${String(i+1).padStart(2,"0")}</div>
+      <div class="dodo-text">${t}</div>
+    </div>
+  `).join("");
+}
+function togglePlanStep(key){
+  state.planDone[key] = !state.planDone[key];
+  saveState();
+  renderPlan();
+}
+function toggleDodo(i){
+  state.dodoDone[i] = !state.dodoDone[i];
+  saveState();
+  renderPlan();
+  renderStats();
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+loadState();
+renderStats();
+renderNotes();
+
+</script>
+</body>
+</html>
